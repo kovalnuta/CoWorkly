@@ -22,7 +22,9 @@ public static class RoomSnapshotExporter
     public static void Write(
         string destination,
         IEnumerable<RoomSeatSnapshot> seats,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) => WriteWithBuffer(destination, seats, 1024, cancellationToken);
+
+    internal static void WriteWithBuffer(string destination, IEnumerable<RoomSeatSnapshot> seats, int bufferSize, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var target = Path.GetFullPath(destination);
@@ -36,7 +38,7 @@ public static class RoomSnapshotExporter
             using (var file = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
                 ownsTemporary = true;
-                using var writer = new StreamWriter(file, new UTF8Encoding(true), leaveOpen: true);
+                using var writer = new StreamWriter(file, new UTF8Encoding(true), bufferSize, leaveOpen: true);
                 writer.NewLine = "\r\n";
                 writer.WriteLine("seat_id,number,status");
 
