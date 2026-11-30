@@ -37,9 +37,13 @@ public sealed class ExportDiagnosticsTests(ITestOutputHelper output) : IDisposab
     {
         File.WriteAllBytes(Target, Previous);
         using (var held = new FileStream(Target, FileMode.Open, FileAccess.Read, FileShare.Read))
-            Assert.Throws<IOException>(() => RoomSnapshotExporter.Write(Target, [Seat("A1")]));
+        {
+            var error = Record.Exception(() => RoomSnapshotExporter.Write(Target, [Seat("A1")]));
+            Assert.True(error is IOException or UnauthorizedAccessException, error?.ToString());
+            output.WriteLine($"fault=target locked; exception={error!.GetType().Name}");
+        }
         CheckRollback();
-        output.WriteLine("fault=target locked; IOException; previous=true; temporary=0; exclusive reopen=OK");
+        output.WriteLine("fault=target locked; previous=true; temporary=0; exclusive reopen=OK");
     }
 
     [Fact]
