@@ -1,9 +1,12 @@
   Определение проектов для восстановления...
-  Восстановлен D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\temp\cw-quality-fe08f4c0-d434-4544-b728-9ce4a688ee5d\fake.csproj (за 82 мс).
-  fake -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\temp\cw-quality-fe08f4c0-d434-4544-b728-9ce4a688ee5d\tools\docker.dll
+  Восстановлен D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\temp\cw-quality-e3abb51e-f063-4074-a48b-a94a43d5a53f\fake.csproj (за 77 мс).
+  fake -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\temp\cw-quality-e3abb51e-f063-4074-a48b-a94a43d5a53f\tools\docker.dll
 
 Сборка успешно завершена.
     Предупреждений: 0
     Ошибок: 0
 
-Прошло времени 00:00:23.44
+Прошло времени 00:00:04.15
+PASS conflict | info --format {{.ServerVersion}} -> compose up -d --wait
+PASS down | info --format {{.ServerVersion}} -> compose down -v
+PASS ok | info --format {{.ServerVersion}} -> compose down -v -> compose up -d --wait

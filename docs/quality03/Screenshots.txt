@@ -1,0 +1,46 @@
+﻿КАК СДЕЛАТЬ ЧЕТЫРЕ СКРИНШОТА ДЛЯ ОТЧЁТА
+Коваленко Анна • С326 • CoWorkly • МДК.03.02
+
+Подготовка
+Откройте Windows PowerShell, как на вашем скриншоте. Разверните окно. Введите:
+Set-Location 'D:\CoworkAnn'
+git status -sb
+
+Рисунок А.1. Первый прогон анализатора
+Вставьте в PowerShell следующие три строки:
+git log -1 --format="%h %s" ab38cec
+$log = Get-Content '.\docs\quality03\before.txt' -Encoding UTF8
+$log | Where-Object { $_ -match 'warning (CA1806|CS8602|NU1504)' } | ForEach-Object { ($_ -split ': warning ')[0].Replace('D:\CoworkAnn\','') + '  ' + [regex]::Match($_,'warning \w+').Value } | Select-Object -Unique
+Снимите команду и шесть строк расположения предупреждений. Для полного текста исходного сообщения используйте $log[0]. Это сохранённый первый прогон: текущая версия уже исправлена.
+
+Рисунок А.2. Срабатывание К2
+Введите:
+git show -s --format="%h %s" ab38cec
+Get-Content '.\docs\quality03\gate-red.txt' -Encoding UTF8 | Select-String 'error (CA1806|CS8602)|Ошибок:|exit=' | ForEach-Object { if ($_.Line -match '^(.*?): error (CA1806|CS8602)') { $Matches[1].Replace('D:\CoworkAnn\','') + '  error ' + $Matches[2] } else { $_.Line.Trim() } } | Select-Object -Unique
+В кадре должны быть 3 CA1806, 1 CS8602, «Ошибок: 4» и exit=1. Это локальный запуск команды CI на версии до исправления. Удалённый запуск показан на А.4.
+
+Рисунок А.3. Подсчёт для StartContainer
+В Visual Studio в Solution Explorer раскройте CoWorkly → Data → DatabaseBootstrap.cs. Нажмите Ctrl+F, найдите public static string? StartContainer. Оставьте на экране метод от сигнатуры до последнего return. В PowerShell рядом выведите частоты и результат:
+Get-Content '.\docs\quality03\metrics.json' -Encoding UTF8 -Tail 37
+Можно открыть сам metrics.json во второй вертикальной группе вкладок Visual Studio (правый клик по вкладке → New Vertical Document Group). Правая часть должна показывать версию 7217612, словари operators, operands и числа n1=9, n2=9, N1=13, N2=14, CC=3. При необходимости уменьшите масштаб Ctrl+колесо мыши. Для пересчёта с установленным Python выполните: py -3 .\docs\quality03\metrics.py
+
+Рисунок А.4. Фактический быстрый контур
+Откройте в браузере страницу задания:
+https://github.com/kovalnuta/CoWorkly/actions/runs/46422314444/job/141860338066
+В списке шагов должны быть видны Restore with dependency gate, Analyze release, Test и Test Docker failure handling. Последний отмечен красным. Снимите название задания и статусы этих шагов. Этот кадр соответствует таблице А.7 для PR № 26.
+Чтобы увидеть локальный результат исправления в обычном PowerShell:
+git show -s --format="%h %s" e373283
+Get-Content '.\docs\quality03\fixture-run.txt' -Encoding UTF8 -Tail 3
+Get-Content '.\docs\quality03\tests.txt' -Encoding UTF8 -Tail 1
+Get-Content '.\docs\quality03\ipc-run.txt' -Encoding UTF8 -Tail 1
+
+Как повторно выполнить быстрый контур
+Откройте PowerShell 7 (pwsh) в D:\CoworkAnn. Требуются .NET SDK, Windows Desktop Runtime 8, доступ к NuGet или уже восстановленные пакеты. Выполняйте по одной строке, при ошибке остановитесь:
+dotnet restore CoWorkly.Tests/CoWorkly.Tests.csproj -p:WarningsAsErrors=NU1504
+dotnet build CoWorkly.Tests/CoWorkly.Tests.csproj --no-restore --no-incremental -c Release "-warnaserror:CA1806,CS8602"
+dotnet test CoWorkly.Tests/CoWorkly.Tests.csproj --no-build -c Release
+.\docs\quality03\Check-Docker.ps1
+Расширенная проверка: .\docs\lab03\Observe-Lab03.ps1
+
+Вставка в Word
+Нажмите Win+Shift+S → «Прямоугольник» и выделите нужную область. В разделе 4.1 отчёта выделите строку «[Место для снимка экрана А.1]» и нажмите Ctrl+V. Для рисунка установите «В тексте». Повторите для А.2–А.4. Подписи уже добавлены. Сохраните файл под своим именем.
