@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -171,7 +171,7 @@ namespace CoWorkly.Services
             if (string.IsNullOrWhiteSpace(email))
                 return "Введите email.";
 
-            if (email.IndexOf(' ') >= 0)
+            if (email.Any(char.IsWhiteSpace))
                 return "Email не должен содержать пробелов.";
 
             int at = email.IndexOf('@');
