@@ -1,0 +1,18 @@
+14:03:48.107 pid=4216 OPEN receiver pipe=coworkly-lab03-trace-b968ff53ed684471b40bc00fb9ed3255
+14:03:49.545 pid=4216 CONNECTED end=read handle=0x3D4 peer=9112
+14:03:49.607 pid=4216 READ part=header requested=4 bytes=4
+14:03:49.608 pid=4216 READ part=payload requested=44 bytes=2
+14:03:49.793 pid=4216 READ part=payload requested=42 bytes=42
+14:03:49.823 pid=4216 FRAME seat=101
+14:03:49.824 pid=4216 READ part=header requested=4 bytes=4
+14:03:49.824 pid=4216 READ part=payload requested=49 bytes=2
+14:03:50.019 pid=4216 READ part=payload requested=47 bytes=47
+14:03:50.020 pid=4216 FRAME seat=102
+14:03:50.020 pid=4216 READ part=header requested=4 bytes=4
+14:03:50.021 pid=4216 READ part=payload requested=44 bytes=2
+14:03:50.205 pid=4216 READ part=payload requested=42 bytes=42
+14:03:50.205 pid=4216 FRAME seat=103
+14:03:50.206 pid=4216 READ part=header requested=4 bytes=0
+14:03:50.206 pid=4216 EOF frames=3
+14:03:50.206 pid=4216 CLOSED receiver
+14:03:50.219 pid=4216 PUBLISHED rows=3

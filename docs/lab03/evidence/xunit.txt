@@ -1,0 +1,60 @@
+PASS CoWorkly.Tests.AuthResultTests.OkResult
+PASS CoWorkly.Tests.AuthResultTests.FailResult
+PASS CoWorkly.Tests.PasswordHasherTests.VerifyEmptyHash
+PASS CoWorkly.Tests.RoomSnapshotExporterTests.SuccessWritesFullCsvAndReleasesTheFile
+PASS CoWorkly.Tests.RoomSnapshotExporterTests.MidWriteFailurePreservesPreviousSnapshotAndClosesTemporaryFile
+PASS CoWorkly.Tests.RoomSnapshotExporterTests.AcquisitionFailureLeavesNoOutput
+PASS CoWorkly.Tests.RoomSnapshotExporterTests.EarlyCancellationPreservesPreviousSnapshotAndClosesTemporaryFile
+PASS CoWorkly.Tests.PasswordHasherTests.VerifyEmptyPassword
+PASS CoWorkly.Tests.PasswordHasherTests.VerifyWrong
+PASS CoWorkly.Tests.AuthServiceTests.LoginUnknown
+PASS CoWorkly.Tests.PasswordHasherTests.HashUnique
+PASS CoWorkly.Tests.PasswordValidationTests.GoodPassword(password: "Qwerty12#")
+PASS CoWorkly.Tests.AuthServiceTests.DuplicateUsername
+PASS CoWorkly.Tests.AuthServiceTests.BadEmail(email: "")
+PASS CoWorkly.Tests.AuthServiceTests.BadEmail(email: "user@")
+PASS CoWorkly.Tests.AuthServiceTests.BadEmail(email: "user @mail.ru")
+PASS CoWorkly.Tests.AuthServiceTests.BadEmail(email: "no-at-sign.com")
+PASS CoWorkly.Tests.AuthServiceTests.BadEmail(email: "user@nomail")
+PASS CoWorkly.Tests.AuthServiceTests.BadEmail(email: "user@unknown.com")
+PASS CoWorkly.Tests.AuthServiceTests.BadEmail(email: "@mail.ru")
+PASS CoWorkly.Tests.AuthServiceTests.GoodEmail(email: "user@gmail.com")
+PASS CoWorkly.Tests.PasswordValidationTests.GoodPassword(password: "Xy9#zzzz")
+PASS CoWorkly.Tests.PasswordHasherTests.VerifyOk
+PASS CoWorkly.Tests.AuthServiceTests.GoodEmail(email: "user@mail.ru")
+PASS CoWorkly.Tests.PasswordValidationTests.GoodPassword(password: "Passw0rd!")
+PASS CoWorkly.Tests.PasswordHasherTests.HashDiffers
+PASS CoWorkly.Tests.AuthServiceTests.GoodEmail(email: "user@inbox.ru")
+PASS CoWorkly.Tests.PasswordValidationTests.GoodPassword(password: "Aa1!aaaa")
+PASS CoWorkly.Tests.AuthServiceTests.GoodEmail(email: "user@bk.ru")
+PASS CoWorkly.Tests.PasswordValidationTests.GoodPassword(password: "Aa1!bbbb")
+PASS CoWorkly.Tests.PasswordHasherTests.VerifyCaseSensitive
+PASS CoWorkly.Tests.AuthServiceTests.GoodEmail(email: "user@yandex.ru")
+PASS CoWorkly.Tests.AuthServiceTests.BadUsername(username: "")
+PASS CoWorkly.Tests.AuthServiceTests.BadUsername(username: "аБв")
+PASS CoWorkly.Tests.AuthServiceTests.BadUsername(username: "ab")
+PASS CoWorkly.Tests.AuthServiceTests.BadUsername(username: "user name")
+PASS CoWorkly.Tests.AuthServiceTests.BadUsername(username: "user@name")
+PASS CoWorkly.Tests.AuthServiceTests.BadUsername(username: "user-name")
+PASS CoWorkly.Tests.AuthServiceTests.LoginNoPass
+PASS CoWorkly.Tests.AuthServiceTests.BadPassword(password: "NoSpecial1")
+PASS CoWorkly.Tests.AuthServiceTests.BadPassword(password: "NoDigits!!")
+PASS CoWorkly.Tests.AuthServiceTests.BadPassword(password: "short1!")
+PASS CoWorkly.Tests.AuthServiceTests.BadPassword(password: "alllowercase1!")
+PASS CoWorkly.Tests.AuthServiceTests.BadPassword(password: "12345678")
+PASS CoWorkly.Tests.AuthServiceTests.BadPassword(password: "ALLUPPERCASE1!")
+PASS CoWorkly.Tests.AuthServiceTests.BadPassword(password: "")
+PASS CoWorkly.Tests.AuthServiceTests.LoginEmpty
+PASS CoWorkly.Tests.PasswordHasherTests.HashHides
+PASS CoWorkly.Tests.AuthServiceTests.DuplicateEmail
+PASS CoWorkly.Tests.AuthServiceTests.RegisterOk
+PASS CoWorkly.Tests.AuthServiceTests.ConfirmMismatch
+PASS CoWorkly.Tests.AuthServiceTests.LoginOk
+PASS CoWorkly.Tests.PasswordValidationTests.ManyUsers
+PASS CoWorkly.Tests.AuthServiceTests.MinUsername
+PASS CoWorkly.Tests.PasswordValidationTests.HashStored
+PASS CoWorkly.Tests.AuthServiceTests.RegisterHashes
+PASS CoWorkly.Tests.AuthServiceTests.LoginWrongPass
+PASS CoWorkly.Tests.AuthServiceTests.NoSpecial
+PASS CoWorkly.Tests.AuthServiceTests.LoginCaseSensitive
+TOTAL 59 FAILED 0 SKIPPED 0
