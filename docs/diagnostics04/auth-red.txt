@@ -1,0 +1,56 @@
+  CoWorkly -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly\bin\Release\net8.0-windows\CoWorkly.dll
+  CoWorkly.Tests -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll
+Тестовый запуск для D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll (.NETCoreApp,Version=v8.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.26)
+[xUnit.net 00:00:00.22]   Discovering: CoWorkly.Tests
+[xUnit.net 00:00:00.25]   Discovered:  CoWorkly.Tests
+[xUnit.net 00:00:00.26]   Starting:    CoWorkly.Tests
+[xUnit.net 00:00:00.88]       Assert.False() Failure
+[xUnit.net 00:00:00.88]       Expected: False
+[xUnit.net 00:00:00.88]       Actual:   True
+[xUnit.net 00:00:00.88]     CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(email: "user\t@gmail.com") [FAIL]
+[xUnit.net 00:00:00.89]       Stack Trace:
+[xUnit.net 00:00:00.89]         D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\AuthServiceTests.cs(33,0): at CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(String email)
+[xUnit.net 00:00:00.89]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:00:00.89]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.91]     CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(email: "user@gm ail.com") [FAIL]
+[xUnit.net 00:00:00.91]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.91]                  ↓ (pos 0)
+[xUnit.net 00:00:00.91]       Expected: "Email не должен содержать пробелов."
+[xUnit.net 00:00:00.91]       Actual:   "Поддерживаются только почты: gmail.com, m"···
+[xUnit.net 00:00:00.91]                  ↑ (pos 0)
+[xUnit.net 00:00:00.91]       Stack Trace:
+[xUnit.net 00:00:00.91]         D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\AuthServiceTests.cs(34,0): at CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(String email)
+[xUnit.net 00:00:00.91]            at InvokeStub_AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(Object, Span`1)
+[xUnit.net 00:00:00.91]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.91]   Finished:    CoWorkly.Tests
+  Не пройден CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(email: "user\t@gmail.com") [590 ms]
+  Сообщение об ошибке:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Трассировка стека:
+     at CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(String email) in D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\AuthServiceTests.cs:line 33
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Пройден CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(email: "user @gmail.com") [21 ms]
+  Не пройден CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(email: "user@gm ail.com") [2 ms]
+  Сообщение об ошибке:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "Email не должен содержать пробелов."
+Actual:   "Поддерживаются только почты: gmail.com, m"···
+           ↑ (pos 0)
+  Трассировка стека:
+     at CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(String email) in D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\AuthServiceTests.cs:line 34
+   at InvokeStub_AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+Сбой тестового запуска.
+Всего тестов: 3
+     Пройдено: 1
+     Не пройдено: 2
+ Общее время: 1,3423 Секунды
+exit=1

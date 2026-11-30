@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using CoWorkly.Data;
 using CoWorkly.Services;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +22,18 @@ namespace CoWorkly.Tests
         }
 
         public void Dispose() => _context.Dispose();
+
+        [Theory]
+        [InlineData("user @gmail.com")]
+        [InlineData("user\t@gmail.com")]
+        [InlineData("user@gm\u00A0ail.com")]
+        public void EmbeddedWhitespaceIsRejectedBeforeSaving(string email)
+        {
+            var result = _auth.Register("validuser", email, "Passw0rd!", "Passw0rd!");
+            Assert.False(result.Success);
+            Assert.Equal("Email не должен содержать пробелов.", result.EmailError);
+            Assert.Empty(_context.Users);
+        }
 
         [Theory]
         [InlineData("")]

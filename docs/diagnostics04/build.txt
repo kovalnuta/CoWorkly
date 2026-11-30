@@ -1,0 +1,8 @@
+  CoWorkly -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly\bin\Release\net8.0-windows\CoWorkly.dll
+  CoWorkly.Tests -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:07.70

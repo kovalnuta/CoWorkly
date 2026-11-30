@@ -38,7 +38,7 @@ public static class RoomSnapshotExporter
             using (var file = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
                 ownsTemporary = true;
-                using var writer = new StreamWriter(file, new UTF8Encoding(true), bufferSize, leaveOpen: true);
+                using var writer = new StreamWriter(file, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true, throwOnInvalidBytes: true), bufferSize, leaveOpen: true);
                 writer.NewLine = "\r\n";
                 writer.WriteLine("seat_id,number,status");
 
