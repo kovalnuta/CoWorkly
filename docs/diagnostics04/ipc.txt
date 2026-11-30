@@ -1,0 +1,116 @@
+HOST Windows 10.0.26200.0 | PowerShell 7.6.9 | app 1.0.0.0 | net8.0 | account koval
+EVIDENCE D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\temp\coworkly-lab03-faadb36c523841c894c6310f4eccf33c
+=== normal | pipe=coworkly-lab03-73bf9d459fe042169181c54ebdf0a315 ===
+21:00:47.969 pid=23516 OPEN receiver pipe=coworkly-lab03-73bf9d459fe042169181c54ebdf0a315
+21:00:47.984 pid=23516 CONNECTED end=read handle=0x3F4 peer=16636
+21:00:47.991 pid=16636 CONNECTED end=write handle=0x410 peer=23516
+21:00:48.041 pid=23516 READ part=header requested=4 bytes=4
+21:00:48.042 pid=16636 WRITE bytes=48
+21:00:48.042 pid=23516 READ part=payload requested=44 bytes=44
+21:00:48.072 pid=23516 FRAME seat=101
+21:00:48.072 pid=23516 READ part=header requested=4 bytes=4
+21:00:48.072 pid=23516 READ part=payload requested=49 bytes=49
+21:00:48.073 pid=16636 CLOSED sender
+21:00:48.073 pid=16636 WRITE bytes=48
+21:00:48.073 pid=16636 WRITE bytes=53
+21:00:48.073 pid=23516 EOF frames=3
+21:00:48.073 pid=23516 FRAME seat=102
+21:00:48.073 pid=23516 FRAME seat=103
+21:00:48.073 pid=23516 READ part=header requested=4 bytes=0
+21:00:48.073 pid=23516 READ part=header requested=4 bytes=4
+21:00:48.073 pid=23516 READ part=payload requested=44 bytes=44
+21:00:48.074 pid=23516 CLOSED receiver
+21:00:48.077 pid=23516 PUBLISHED rows=3
+PASS normal receiver=0 sender=0 csv=true
+=== split | pipe=coworkly-lab03-1746faff39424849ba8ec4550a2da68f ===
+21:00:48.502 pid=16756 OPEN receiver pipe=coworkly-lab03-1746faff39424849ba8ec4550a2da68f
+21:00:49.115 pid=16756 CONNECTED end=read handle=0x3B4 peer=28728
+21:00:49.121 pid=28728 CONNECTED end=write handle=0x414 peer=16756
+21:00:49.152 pid=16756 READ part=header requested=4 bytes=4
+21:00:49.153 pid=16756 READ part=payload requested=44 bytes=2
+21:00:49.153 pid=28728 WRITE bytes=6
+21:00:49.344 pid=28728 WRITE bytes=42
+21:00:49.345 pid=16756 READ part=payload requested=42 bytes=42
+21:00:49.370 pid=16756 FRAME seat=101
+21:00:49.370 pid=16756 READ part=header requested=4 bytes=4
+21:00:49.370 pid=16756 READ part=payload requested=49 bytes=2
+21:00:49.370 pid=28728 WRITE bytes=6
+21:00:49.554 pid=16756 READ part=payload requested=47 bytes=47
+21:00:49.554 pid=28728 WRITE bytes=47
+21:00:49.556 pid=16756 FRAME seat=102
+21:00:49.556 pid=16756 READ part=header requested=4 bytes=4
+21:00:49.558 pid=16756 READ part=payload requested=44 bytes=2
+21:00:49.558 pid=28728 WRITE bytes=6
+21:00:49.740 pid=16756 CLOSED receiver
+21:00:49.740 pid=16756 EOF frames=3
+21:00:49.740 pid=16756 FRAME seat=103
+21:00:49.740 pid=16756 READ part=header requested=4 bytes=0
+21:00:49.740 pid=16756 READ part=payload requested=42 bytes=42
+21:00:49.740 pid=28728 CLOSED sender
+21:00:49.740 pid=28728 WRITE bytes=42
+21:00:49.743 pid=16756 PUBLISHED rows=3
+PASS split receiver=0 sender=0 csv=true
+=== hold | pipe=coworkly-lab03-240fc023307d4dab8af0ba51647141be ===
+SAMPLE startup receiver pid=15768 threads=10 handles=255 workingMiB=54.49 privateMiB=14.83 cpuMs=203.1
+SAMPLE exchange receiver pid=15768 threads=15 handles=287 workingMiB=58.78 privateMiB=16.00 cpuMs=312.5
+SAMPLE exchange sender pid=30656 threads=14 handles=290 workingMiB=57.81 privateMiB=15.62 cpuMs=250.0
+CHECK spare writer live: receiver=running sender=running csv=no
+SAMPLE after receiver pid=15768 exited=yes exit=0
+SAMPLE after sender pid=30656 exited=yes exit=0
+21:00:50.006 pid=15768 OPEN receiver pipe=coworkly-lab03-240fc023307d4dab8af0ba51647141be
+21:00:50.682 pid=15768 CONNECTED end=read handle=0x3E4 peer=30656
+21:00:50.689 pid=30656 CONNECTED end=write handle=0x40C peer=15768
+21:00:50.732 pid=15768 READ part=header requested=4 bytes=4
+21:00:50.733 pid=15768 READ part=payload requested=44 bytes=44
+21:00:50.734 pid=30656 WRITE bytes=48
+21:00:50.777 pid=15768 FRAME seat=101
+21:00:50.777 pid=15768 READ part=header requested=4 bytes=4
+21:00:50.778 pid=15768 FRAME seat=102
+21:00:50.778 pid=15768 READ part=header requested=4 bytes=4
+21:00:50.778 pid=15768 READ part=payload requested=49 bytes=49
+21:00:50.778 pid=30656 WRITE bytes=53
+21:00:50.779 pid=15768 FRAME seat=103
+21:00:50.779 pid=15768 READ part=payload requested=44 bytes=44
+21:00:50.779 pid=30656 WRITE bytes=48
+21:00:50.780 pid=30656 CLOSED primary writer spare=0x490
+21:00:52.786 pid=30656 CLOSE spare writer
+21:00:52.790 pid=15768 READ part=header requested=4 bytes=0
+21:00:52.791 pid=15768 CLOSED receiver
+21:00:52.791 pid=15768 EOF frames=3
+21:00:52.795 pid=15768 PUBLISHED rows=3
+PASS hold receiver=0 sender=0 csv=true
+=== peer-close | pipe=coworkly-lab03-16f7d019b3b5426abd3389565e52d820 ===
+21:00:53.057 pid=7828 OPEN receiver pipe=coworkly-lab03-16f7d019b3b5426abd3389565e52d820
+21:00:53.740 pid=7828 CONNECTED end=read handle=0x3D8 peer=27636
+21:00:53.745 pid=27636 CONNECTED end=write handle=0x410 peer=7828
+21:00:53.782 pid=7828 READ part=header requested=4 bytes=4
+21:00:53.783 pid=27636 WRITE bytes=48
+21:00:53.783 pid=7828 READ part=payload requested=44 bytes=44
+21:00:53.811 pid=7828 CLOSE receiver after first frame
+21:00:54.823 pid=27636 ERROR io: IOException 0x800700E8 Pipe is broken.
+PASS peer-close receiver=0 sender=2 csv=false
+=== truncated | pipe=coworkly-lab03-9280a375e61b4879b95c4c6103075cbd ===
+21:00:55.073 pid=30560 OPEN receiver pipe=coworkly-lab03-9280a375e61b4879b95c4c6103075cbd
+21:00:55.742 pid=30560 CONNECTED end=read handle=0x3D0 peer=4000
+21:00:55.746 pid=4000 CONNECTED end=write handle=0x410 peer=30560
+21:00:55.776 pid=30560 READ part=header requested=4 bytes=4
+21:00:55.777 pid=30560 READ part=payload requested=42 bytes=0
+21:00:55.777 pid=30560 READ part=payload requested=44 bytes=2
+21:00:55.777 pid=4000 WRITE bytes=6
+21:00:55.778 pid=30560 ERROR protocol: EOF inside payload (2/44 bytes).
+PASS truncated receiver=3 sender=0 csv=false
+=== oversize | pipe=coworkly-lab03-90043d7fb4dc43279215ae9eee05e921 ===
+21:00:56.020 pid=18452 OPEN receiver pipe=coworkly-lab03-90043d7fb4dc43279215ae9eee05e921
+21:00:56.682 pid=18452 CONNECTED end=read handle=0x3B4 peer=14412
+21:00:56.685 pid=14412 CONNECTED end=write handle=0x3D4 peer=18452
+21:00:56.694 pid=14412 WRITE bytes=4
+21:00:56.694 pid=18452 READ part=header requested=4 bytes=4
+21:00:56.695 pid=18452 ERROR protocol: Invalid payload length 1025 (limit 1024).
+PASS oversize receiver=3 sender=0 csv=false
+=== stall | pipe=coworkly-lab03-de3ba9c386734ba3b6015a91129435b4 ===
+21:00:56.971 pid=29572 OPEN receiver pipe=coworkly-lab03-de3ba9c386734ba3b6015a91129435b4
+21:00:57.605 pid=29572 CONNECTED end=read handle=0x3D0 peer=13012
+21:00:57.609 pid=13012 CONNECTED end=write handle=0x414 peer=29572
+21:01:02.970 pid=29572 ERROR timeout
+PASS stall receiver=4 sender=0 csv=false
+PASS all seven scenarios

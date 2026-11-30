@@ -1,0 +1,36 @@
+  CoWorkly -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly\bin\Release\net8.0-windows\CoWorkly.dll
+  CoWorkly.Tests -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll
+Тестовый запуск для D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll (.NETCoreApp,Version=v8.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.26)
+[xUnit.net 00:00:00.23]   Discovering: CoWorkly.Tests
+[xUnit.net 00:00:00.27]   Discovered:  CoWorkly.Tests
+[xUnit.net 00:00:00.27]   Starting:    CoWorkly.Tests
+[xUnit.net 00:00:00.44]   Finished:    CoWorkly.Tests
+  Пройден CoWorkly.Tests.ExportDiagnosticsTests.InvalidUtf16PreservesPreviousSnapshot [14 ms]
+  Стандартные выходные сообщения:
+ fault=invalid UTF-16; exception=EncoderFallbackException; previous=True; replacement=False
+
+
+  Пройден CoWorkly.Tests.ExportDiagnosticsTests.LockedTargetPreservesPreviousSnapshot [20 ms]
+  Стандартные выходные сообщения:
+ fault=target locked; exception=UnauthorizedAccessException
+ fault=target locked; previous=true; temporary=0; exclusive reopen=OK
+
+
+  Пройден CoWorkly.Tests.ExportDiagnosticsTests.ValidSurrogatePairRoundTrips [9 ms]
+  Пройден CoWorkly.Tests.ExportDiagnosticsTests.PartialRefreshPreservesPreviouslyExportedCompleteSnapshot [16 ms]
+  Пройден CoWorkly.Tests.ExportDiagnosticsTests.CompleteOfflineSnapshotExportsWithoutDatabaseConnection [14 ms]
+  Пройден CoWorkly.Tests.ExportDiagnosticsTests.InterruptedSourceReleasesTemporaryFiles [65 ms]
+  Стандартные выходные сообщения:
+ batch=0 calls=20 handles=398->398 previous=true temporary=0 exclusive reopen=OK
+ batch=1 calls=20 handles=398->398 previous=true temporary=0 exclusive reopen=OK
+ batch=2 calls=20 handles=398->398 previous=true temporary=0 exclusive reopen=OK
+
+
+
+Тестовый запуск выполнен.
+Всего тестов: 6
+     Пройдено: 6
+ Общее время: 0,9377 Секунды

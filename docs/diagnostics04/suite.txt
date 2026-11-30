@@ -1,0 +1,4 @@
+Тестовый запуск для D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll (.NETCoreApp,Version=v8.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+
+Пройден!   : не пройдено     0, пройдено    63, пропущено     0, всего    63, длительность 5 s. - CoWorkly.Tests.dll (net8.0)

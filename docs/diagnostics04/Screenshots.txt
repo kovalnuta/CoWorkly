@@ -1,0 +1,36 @@
+﻿МДК.03.02, практическая работа № 4 — Коваленко Анна, С326
+Скриншоты снимаются в настоящем Windows PowerShell. Для каждого снимка сначала установите каталог:
+Set-Location 'D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04'
+
+А.1. Динамическое наблюдение за дескрипторами
+Разверните PowerShell. Выполните две строки:
+dotnet test .\CoWorkly.Tests -c Release --no-build --filter FullyQualifiedName~InterruptedSourceReleasesTemporaryFiles --logger "console;verbosity=detailed"
+Если вывод не помещается, используйте компактный вариант:
+dotnet test .\CoWorkly.Tests -c Release --no-build --filter FullyQualifiedName~InterruptedSourceReleasesTemporaryFiles --logger "console;verbosity=detailed" | Select-String 'batch=|InterruptedSourceReleasesTemporaryFiles|Пройдено:'
+Снимите строку запуска и три строки batch= с handles, previous, temporary и exclusive reopen. Число дескрипторов может отличаться между процессами.
+
+А.2. Заблокированный файл
+dotnet test .\CoWorkly.Tests -c Release --no-build --filter FullyQualifiedName~LockedTargetPreservesPreviousSnapshot --logger "console;verbosity=detailed" | Select-String 'fault=|LockedTargetPreservesPreviousSnapshot|Пройдено:'
+В кадре нужны исключение от операции, previous=true, temporary=0 и exclusive reopen=OK.
+
+А.3. Тест на версии ДО исправления
+Покажите сохранённый первичный журнал:
+git log -1 --format="%h %s" cd6ca6f
+Get-Content .\docs\diagnostics04\red.txt -Encoding UTF8 | Select-String 'InvalidUtf16PreservesPreviousSnapshot.*FAIL|Expected: typeof|Actual:   null|previous=False|exit=1' | Select-Object -First 8
+Снимите имя теста, ошибку и previous=False; replacement=True. Чтобы реально повторить старый тест в отдельной папке, используйте (без переключения текущей ветки):
+$old = Join-Path $env:TEMP ('CoWorkly-red-' + [guid]::NewGuid())
+git clone --quiet --local --no-hardlinks . $old
+git -C $old checkout --quiet --detach cd6ca6f
+dotnet test "$old\CoWorkly.Tests" -c Release --filter FullyQualifiedName~InvalidUtf16PreservesPreviousSnapshot --logger "console;verbosity=detailed"
+Ненулевой код этого прогона ожидается.
+
+А.4. Тот же тест ПОСЛЕ исправления, затем полный набор
+dotnet test .\CoWorkly.Tests -c Release --no-build --filter FullyQualifiedName~InvalidUtf16PreservesPreviousSnapshot --logger "console;verbosity=detailed" | Select-String 'InvalidUtf16PreservesPreviousSnapshot|fault=|Пройдено:'
+dotnet test .\CoWorkly.Tests -c Release --no-build
+Снимите строки EncoderFallbackException, previous=True, replacement=False и итог полного набора (68 тестов). Это локальный быстрый контур. Для просмотра исходника в Visual Studio нажмите Ctrl+O и вставьте:
+D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\ExportDiagnosticsTests.cs
+
+Если скачана свежая копия без собранных тестов, сначала выполните:
+dotnet build .\CoWorkly.Tests -c Release
+
+Вставка в Word. Нажмите Win+Shift+S, выделите область. В отчёте замените строку «[Место для снимка экрана А.1]» картинкой (Ctrl+V), оставьте подпись, выберите «В тексте». Аналогично вставьте А.2 в §4.2 и А.3–А.4 в §4.3. Сохраните файл.

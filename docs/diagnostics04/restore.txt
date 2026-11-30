@@ -1,0 +1,3 @@
+  Определение проектов для восстановления...
+  Восстановлен D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly\CoWorkly.csproj (за 283 мс).
+  Восстановлен D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\CoWorkly.Tests.csproj (за 289 мс).

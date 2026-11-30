@@ -1,0 +1,18 @@
+  CoWorkly -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly\bin\Release\net8.0-windows\CoWorkly.dll
+  CoWorkly.Tests -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll
+Тестовый запуск для D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll (.NETCoreApp,Version=v8.0)
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.26)
+[xUnit.net 00:00:00.21]   Discovering: CoWorkly.Tests
+[xUnit.net 00:00:00.24]   Discovered:  CoWorkly.Tests
+[xUnit.net 00:00:00.25]   Starting:    CoWorkly.Tests
+[xUnit.net 00:00:00.64]   Finished:    CoWorkly.Tests
+  Пройден CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(email: "user\t@gmail.com") [331 ms]
+  Пройден CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(email: "user @gmail.com") [6 ms]
+  Пройден CoWorkly.Tests.AuthServiceTests.EmbeddedWhitespaceIsRejectedBeforeSaving(email: "user@gm ail.com") [22 ms]
+
+Тестовый запуск выполнен.
+Всего тестов: 3
+     Пройдено: 3
+ Общее время: 1,0404 Секунды
