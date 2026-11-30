@@ -3,7 +3,7 @@
 Set-Location 'D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\outputs\CoWorkly-diagnostics04'
 
 А.1. Динамическое наблюдение за дескрипторами
-Разверните PowerShell. Выполните две строки:
+Разверните PowerShell. Выполните команду:
 dotnet test .\CoWorkly.Tests -c Release --no-build --filter FullyQualifiedName~InterruptedSourceReleasesTemporaryFiles --logger "console;verbosity=detailed"
 Если вывод не помещается, используйте компактный вариант:
 dotnet test .\CoWorkly.Tests -c Release --no-build --filter FullyQualifiedName~InterruptedSourceReleasesTemporaryFiles --logger "console;verbosity=detailed" | Select-String 'batch=|InterruptedSourceReleasesTemporaryFiles|Пройдено:'
@@ -19,8 +19,8 @@ git log -1 --format="%h %s" cd6ca6f
 Get-Content .\docs\diagnostics04\red.txt -Encoding UTF8 | Select-String 'InvalidUtf16PreservesPreviousSnapshot.*FAIL|Expected: typeof|Actual:   null|previous=False|exit=1' | Select-Object -First 8
 Снимите имя теста, ошибку и previous=False; replacement=True. Чтобы реально повторить старый тест в отдельной папке, используйте (без переключения текущей ветки):
 $old = Join-Path $env:TEMP ('CoWorkly-red-' + [guid]::NewGuid())
-git clone --quiet --local --no-hardlinks . $old
-git -C $old checkout --quiet --detach cd6ca6f
+git archive --format=zip -o "$old.zip" cd6ca6f
+Expand-Archive -LiteralPath "$old.zip" -DestinationPath $old
 dotnet test "$old\CoWorkly.Tests" -c Release --filter FullyQualifiedName~InvalidUtf16PreservesPreviousSnapshot --logger "console;verbosity=detailed"
 Ненулевой код этого прогона ожидается.
 
