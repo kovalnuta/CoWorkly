@@ -1,0 +1,3 @@
+[DatabaseBootstrap.cs]
+dotnet_diagnostic.CA1806.severity = warning
+dotnet_code_quality.CA1806.additional_use_results_methods = Docker

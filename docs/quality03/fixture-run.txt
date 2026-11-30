@@ -1,0 +1,9 @@
+  Определение проектов для восстановления...
+  Восстановлен D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\temp\cw-quality-fe08f4c0-d434-4544-b728-9ce4a688ee5d\fake.csproj (за 82 мс).
+  fake -> D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\temp\cw-quality-fe08f4c0-d434-4544-b728-9ce4a688ee5d\tools\docker.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:23.44

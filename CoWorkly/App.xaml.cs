@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -18,6 +18,11 @@ namespace CoWorkly
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            if (e.Args.FirstOrDefault() == SnapshotPipeDemo.Mode)
+            {
+                RunLab(e.Args);
+                return;
+            }
 
             var configuration = BuildConfiguration(AppContext.BaseDirectory);
             var connectionString = configuration.GetConnectionString("DefaultConnection");
@@ -151,11 +156,24 @@ namespace CoWorkly
                     "База данных не отвечает.\n\nЗапустите Docker Desktop и в папке проекта выполните:\ndocker compose up -d\n\n" + details,
                 DbStatus.Rejected =>
                     "База данных отклонила пользователя или пароль.\n\nВ папке проекта выполните:\n" +
-                    "docker rm -f coworkly_db\ndocker compose down -v\ndocker compose up -d\n\n" + details,
+                    "docker compose down -v\ndocker compose up -d\n\n" + details,
                 _ => "Не удалось подключиться к базе данных:\n" + details
             });
             return false;
         }
+
+        private async void RunLab(string[] args)
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            using var output = new System.IO.StreamWriter(
+                Console.OpenStandardOutput(), new System.Text.UTF8Encoding(false), leaveOpen: true)
+            {
+                AutoFlush = true
+            };
+            Console.SetOut(output);
+            Shutdown(await SnapshotPipeDemo.RunAsync(args));
+        }
+
 
         private static void ShowError(string message) =>
             MessageBox.Show(message, "CoWorkly — база данных недоступна", MessageBoxButton.OK, MessageBoxImage.Error);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Media;
@@ -103,7 +103,7 @@ namespace CoWorkly.ViewModels
 
             var nowUtc = DateTime.UtcNow;
             var activeBookings = context.Bookings
-                .Where(b => b.Seat.RoomId == roomId &&
+                .Where(b => b.Seat != null && b.Seat.RoomId == roomId &&
                             b.StartTime <= nowUtc &&
                             b.EndTime > nowUtc)
                 .Include(b => b.User)

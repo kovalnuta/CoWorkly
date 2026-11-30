@@ -1,0 +1,8 @@
+14:03:49.552 pid=9112 CONNECTED end=write handle=0x410 peer=4216
+14:03:49.608 pid=9112 WRITE bytes=6
+14:03:49.793 pid=9112 WRITE bytes=42
+14:03:49.824 pid=9112 WRITE bytes=6
+14:03:50.015 pid=9112 WRITE bytes=47
+14:03:50.021 pid=9112 WRITE bytes=6
+14:03:50.205 pid=9112 WRITE bytes=42
+14:03:50.205 pid=9112 CLOSED sender

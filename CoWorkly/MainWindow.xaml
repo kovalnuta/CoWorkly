@@ -1,4 +1,4 @@
-﻿<Window
+<Window
     x:Class="CoWorkly.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -380,6 +380,13 @@
                             <Border Background="{DynamicResource SeatBusyBrush}" Style="{StaticResource LegendDot}" />
                             <TextBlock Style="{StaticResource LegendText}" Text="Занято" />
                         </StackPanel>
+
+                        <Button
+                            Margin="0,0,0,16"
+                            HorizontalAlignment="Left"
+                            Click="ExportRoom_Click"
+                            Content="Сохранить CSV"
+                            Style="{StaticResource GhostButton}" />
 
                         <!--  Сетка мест  -->
                         <Border

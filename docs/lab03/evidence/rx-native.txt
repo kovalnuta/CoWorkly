@@ -1,0 +1,717 @@
+TRACE pid=4216 hooks=7
+1471496812 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7DE98 bytes=0 \??\C:\WINDOWS\system32\IMM32.DLL
+1471496812 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496812 pid=4216 tid=23812 NtClose rcx=0xB0 bytes=0 
+1471496812 pid=4216 tid=23812 NtClose rcx=0xB0 bytes=0 
+1471496812 pid=4216 tid=23812 NtClose rcx=0xC4 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x130 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7EE30 bytes=0 \??\C:\Program Files\dotnet\host\fxr\
+1471496828 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496828 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7F180 bytes=0 \??\C:\Program Files\dotnet\host\fxr\10.0.6\hostfxr.dll
+1471496828 pid=4216 tid=23812 NtClose rcx=0x138 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496828 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7E320 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\CoWorkly.runtimeconfig.json
+1471496828 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x138 bytes=0 
+1471496828 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7DE80 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\
+1471496828 pid=4216 tid=23812 NtClose rcx=0x13C bytes=0 
+1471496828 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7DCD0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\Microsoft.NETCore.App.runtimeconfig.json
+1471496828 pid=4216 tid=23812 NtClose rcx=0x138 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7DE80 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\
+1471496828 pid=4216 tid=23812 NtClose rcx=0x140 bytes=0 
+1471496828 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7DCD0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\Microsoft.WindowsDesktop.App.runtimeconfig.json
+1471496828 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7DE80 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\
+1471496828 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496828 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7DCD0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\Microsoft.NETCore.App.runtimeconfig.json
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496828 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7DE80 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\
+1471496828 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496828 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7DCD0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\Microsoft.WindowsDesktop.App.runtimeconfig.json
+1471496828 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7E390 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\Microsoft.NETCore.App.deps.json
+1471496828 pid=4216 tid=23812 NtClose rcx=0x138 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7ECB0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\hostpolicy.dll
+1471496828 pid=4216 tid=23812 NtClose rcx=0x13C bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7DBC0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\Microsoft.NETCore.App.deps.json
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496828 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=3584 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=512 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=512 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496828 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496828 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7DBC0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\Microsoft.WindowsDesktop.App.deps.json
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=3584 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=512 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=512 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7DBC0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\CoWorkly.deps.json
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=3584 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=1 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=512 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=512 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=1 
+1471496843 pid=4216 tid=23812 NtSetInformationFile rcx=0x64 bytes=0 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtReadFile rcx=0x64 bytes=4096 
+1471496843 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496859 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7E9F0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\coreclr.dll
+1471496859 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x138 bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x13C bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x13C bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x13C bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x13C bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x140 bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x138 bytes=0 
+1471496859 pid=4216 tid=23812 NtClose rcx=0x1A8 bytes=0 
+1471496859 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7DCB0 bytes=0 \Device\CNG
+1471496859 pid=4216 tid=23812 NtClose rcx=0x1B4 bytes=0 
+1471496859 pid=4216 tid=23812 NtCreateNamedPipeFile rcx=0x6CCF7DFB8 bytes=0 \??\pipe\dotnet-diagnostic-4216
+1471496875 pid=4216 tid=23812 NtClose rcx=0x1C0 bytes=0 
+1471496875 pid=4216 tid=23812 NtClose rcx=0x1D8 bytes=0 
+1471496875 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7D770 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Private.CoreLib.dll
+1471496875 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7CE30 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Private.CoreLib.dll
+1471496875 pid=4216 tid=23812 NtClose rcx=0x258 bytes=0 
+1471496875 pid=4216 tid=23812 NtClose rcx=0x254 bytes=0 
+1471496890 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7CEC0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\clrjit.dll
+1471496890 pid=4216 tid=23812 NtClose rcx=0x254 bytes=0 
+1471496890 pid=4216 tid=23812 NtClose rcx=0x258 bytes=0 
+1471496890 pid=4216 tid=27072 NtOpenFile rcx=0x6CD9FF718 bytes=0 \??\C:\WINDOWS\system32\rpcss.dll
+1471496890 pid=4216 tid=27072 NtClose rcx=0x268 bytes=0 
+1471496890 pid=4216 tid=27072 NtClose rcx=0x264 bytes=0 
+1471496890 pid=4216 tid=27072 NtClose rcx=0x278 bytes=0 
+1471496890 pid=4216 tid=27072 NtClose rcx=0x274 bytes=0 
+1471496890 pid=4216 tid=27072 NtClose rcx=0x270 bytes=0 
+1471496890 pid=4216 tid=27072 NtOpenFile rcx=0x6CD9FEC30 bytes=0 \??\C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+1471496890 pid=4216 tid=27072 NtClose rcx=0x280 bytes=0 
+1471496890 pid=4216 tid=27072 NtClose rcx=0x27C bytes=0 
+1471496890 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7E4B0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\CoWorkly.dll
+1471496890 pid=4216 tid=23812 NtClose rcx=0x280 bytes=0 
+1471496890 pid=4216 tid=23812 NtClose rcx=0x268 bytes=0 
+1471496890 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7DE10 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\CoWorkly.dll
+1471496890 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79EF0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\PresentationFramework.dll
+1471496890 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF795B0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\PresentationFramework.dll
+1471496890 pid=4216 tid=23812 NtClose rcx=0x28C bytes=0 
+1471496890 pid=4216 tid=23812 NtClose rcx=0x288 bytes=0 
+1471496906 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF78EF0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\WindowsBase.dll
+1471496906 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF785B0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\WindowsBase.dll
+1471496906 pid=4216 tid=23812 NtClose rcx=0x298 bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x294 bytes=0 
+1471496906 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF77EF0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.dll
+1471496906 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF775B0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.dll
+1471496906 pid=4216 tid=23812 NtClose rcx=0x28C bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x288 bytes=0 
+1471496906 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF78EF0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.Xaml.dll
+1471496906 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF785B0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.Xaml.dll
+1471496906 pid=4216 tid=23812 NtClose rcx=0x298 bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x280 bytes=0 
+1471496906 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7DBE0 bytes=0 \??\C:\WINDOWS\system32\uxtheme.dll
+1471496906 pid=4216 tid=23812 NtClose rcx=0x2A0 bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x29C bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x2AC bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x2A8 bytes=0 
+1471496906 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF78090 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.IO.Packaging.dll
+1471496906 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF77750 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.IO.Packaging.dll
+1471496906 pid=4216 tid=23812 NtClose rcx=0x298 bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x2A0 bytes=0 
+1471496906 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF77B70 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Private.Uri.dll
+1471496906 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF77230 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Private.Uri.dll
+1471496906 pid=4216 tid=23812 NtClose rcx=0x2B4 bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x2A0 bytes=0 
+1471496906 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7BA80 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\PresentationCore.dll
+1471496906 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B140 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\PresentationCore.dll
+1471496906 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471496906 pid=4216 tid=23812 NtClose rcx=0x2A0 bytes=0 
+1471496921 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7ACB0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\DirectWriteForwarder.dll
+1471496921 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A370 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\DirectWriteForwarder.dll
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C8 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C8 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C8 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C8 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C8 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79160 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\DirectWriteForwarder.dll
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C0 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471496921 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79E20 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.Extensions.dll
+1471496921 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF794E0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.Extensions.dll
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2A0 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471496921 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF792D0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.InteropServices.dll
+1471496921 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF78990 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.InteropServices.dll
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C0 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471496921 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79A70 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Diagnostics.Debug.dll
+1471496921 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79130 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Diagnostics.Debug.dll
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471496921 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79340 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.CompilerServices.VisualC.dll
+1471496921 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF78A00 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.CompilerServices.VisualC.dll
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496921 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471496937 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79BA0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Threading.dll
+1471496937 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79260 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Threading.dll
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2D8 bytes=0 
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2D4 bytes=0 
+1471496937 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF791E0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\Microsoft.Win32.Primitives.dll
+1471496937 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF788A0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\Microsoft.Win32.Primitives.dll
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2D8 bytes=0 
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2D4 bytes=0 
+1471496937 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B570 bytes=0 \??\C:\WINDOWS\SYSTEM32\dwrite.dll
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2D8 bytes=0 
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2D4 bytes=0 
+1471496937 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF76BB0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Collections.NonGeneric.dll
+1471496937 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF76270 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Collections.NonGeneric.dll
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2D8 bytes=0 
+1471496937 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF78B40 bytes=0 \??\C:\WINDOWS\SYSTEM32\BCrypt.dll
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471496937 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471496937 pid=4216 tid=23812 NtOpenFile rcx=0x7FFBC76B4AE0 bytes=0 \Device\KsecDD
+1471496953 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A4B0 bytes=0 \??\C:\WINDOWS\SYSTEM32\icu.dll
+1471496953 pid=4216 tid=23812 NtClose rcx=0x2FC bytes=0 
+1471496953 pid=4216 tid=23812 NtClose rcx=0x2F8 bytes=0 
+1471496953 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79FC0 bytes=0 \??\C:\WINDOWS\globalization\icu\icudtl.dat
+1471496953 pid=4216 tid=23812 NtClose rcx=0x304 bytes=0 
+1471496953 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF799B0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\Microsoft.Win32.Registry.dll
+1471496953 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79070 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\Microsoft.Win32.Registry.dll
+1471496953 pid=4216 tid=23812 NtClose rcx=0x2FC bytes=0 
+1471496953 pid=4216 tid=23812 NtClose rcx=0x304 bytes=0 
+1471496968 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79220 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Diagnostics.TraceSource.dll
+1471496968 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF788E0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Diagnostics.TraceSource.dll
+1471496968 pid=4216 tid=23812 NtClose rcx=0x314 bytes=0 
+1471496968 pid=4216 tid=23812 NtClose rcx=0x310 bytes=0 
+1471496968 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79100 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Collections.Specialized.dll
+1471496968 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF787C0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Collections.Specialized.dll
+1471496968 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496968 pid=4216 tid=23812 NtClose rcx=0x31C bytes=0 
+1471496968 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7A0E0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Collections.dll
+1471496968 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF797A0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Collections.dll
+1471496968 pid=4216 tid=23812 NtClose rcx=0x31C bytes=0 
+1471496968 pid=4216 tid=23812 NtClose rcx=0x314 bytes=0 
+1471496968 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7AB90 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Memory.dll
+1471496968 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A250 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Memory.dll
+1471496968 pid=4216 tid=23812 NtClose rcx=0x324 bytes=0 
+1471496968 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496968 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7AEB0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.ComponentModel.Primitives.dll
+1471496968 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A570 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.ComponentModel.Primitives.dll
+1471496968 pid=4216 tid=23812 NtClose rcx=0x324 bytes=0 
+1471496968 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496968 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C7E0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Threading.Thread.dll
+1471496968 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7BEA0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Threading.Thread.dll
+1471496968 pid=4216 tid=23812 NtClose rcx=0x328 bytes=0 
+1471496968 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496984 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496984 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496984 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7C460 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\PresentationNative_cor3.dll
+1471496984 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496984 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B250 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\PresentationNative_cor3.dll
+1471496984 pid=4216 tid=23812 NtClose rcx=0x334 bytes=0 
+1471496984 pid=4216 tid=23812 NtClose rcx=0x330 bytes=0 
+1471496984 pid=4216 tid=23812 NtClose rcx=0x32C bytes=0 
+1471496984 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7A100 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.Configuration.ConfigurationManager.dll
+1471496984 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF797C0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.Configuration.ConfigurationManager.dll
+1471496984 pid=4216 tid=23812 NtClose rcx=0x328 bytes=0 
+1471496984 pid=4216 tid=23812 NtClose rcx=0x330 bytes=0 
+1471496984 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79D40 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Xml.ReaderWriter.dll
+1471496984 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79400 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Xml.ReaderWriter.dll
+1471496984 pid=4216 tid=23812 NtClose rcx=0x338 bytes=0 
+1471496984 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496984 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79C70 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Private.Xml.dll
+1471496984 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79330 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Private.Xml.dll
+1471496984 pid=4216 tid=23812 NtClose rcx=0x338 bytes=0 
+1471496984 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471496984 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79C40 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Net.WebClient.dll
+1471496984 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79300 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Net.WebClient.dll
+1471496984 pid=4216 tid=23812 NtClose rcx=0x328 bytes=0 
+1471496984 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471497000 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79B50 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Text.Encoding.Extensions.dll
+1471497000 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79210 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Text.Encoding.Extensions.dll
+1471497000 pid=4216 tid=23812 NtClose rcx=0x328 bytes=0 
+1471497000 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471497000 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471497000 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471497000 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7A420 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\ru-RU\System.Private.CoreLib.resources.dll
+1471497000 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471497000 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471497000 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7A420 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\ru\System.Private.CoreLib.resources.dll
+1471497015 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79360 bytes=0 \??\C:\WINDOWS\globalization\icu\timezoneTypes.res
+1471497015 pid=4216 tid=23812 NtClose rcx=0x320 bytes=0 
+1471497031 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7BB60 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Linq.dll
+1471497031 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B220 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Linq.dll
+1471497031 pid=4216 tid=23812 NtClose rcx=0x344 bytes=0 
+1471497031 pid=4216 tid=23812 NtClose rcx=0x340 bytes=0 
+1471497453 pid=4216 tid=23812 NtClose rcx=0x340 bytes=0 
+1471497453 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7AC70 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Threading.ThreadPool.dll
+1471497453 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A330 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Threading.ThreadPool.dll
+1471497453 pid=4216 tid=23812 NtClose rcx=0x350 bytes=0 
+1471497453 pid=4216 tid=23812 NtClose rcx=0x34C bytes=0 
+1471497453 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C1E0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\ru-RU\CoWorkly.resources.dll
+1471497453 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C1E0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\ru-RU\CoWorkly.resources.dll
+1471497453 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C1E0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\ru\CoWorkly.resources.dll
+1471497453 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C1E0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\ru\CoWorkly.resources.dll
+1471497453 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF78AE0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.ComponentModel.TypeConverter.dll
+1471497453 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF781A0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.ComponentModel.TypeConverter.dll
+1471497453 pid=4216 tid=23812 NtClose rcx=0x354 bytes=0 
+1471497453 pid=4216 tid=23812 NtClose rcx=0x350 bytes=0 
+1471497468 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C210 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.Windows.Extensions.dll
+1471497468 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B8D0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.Windows.Extensions.dll
+1471497468 pid=4216 tid=23812 NtClose rcx=0x360 bytes=0 
+1471497468 pid=4216 tid=23812 NtClose rcx=0x35C bytes=0 
+1471497468 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF786F0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.ComponentModel.dll
+1471497468 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF77DB0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.ComponentModel.dll
+1471497468 pid=4216 tid=23812 NtClose rcx=0x368 bytes=0 
+1471497468 pid=4216 tid=23812 NtClose rcx=0x364 bytes=0 
+1471497468 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B440 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Collections.Concurrent.dll
+1471497468 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7AB00 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Collections.Concurrent.dll
+1471497468 pid=4216 tid=23812 NtClose rcx=0x36C bytes=0 
+1471497468 pid=4216 tid=23812 NtClose rcx=0x368 bytes=0 
+1471497468 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF78A50 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.ObjectModel.dll
+1471497468 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF78110 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.ObjectModel.dll
+1471497468 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497468 pid=4216 tid=23812 NtClose rcx=0x36C bytes=0 
+1471497484 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7BEB0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Net.Requests.dll
+1471497484 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B570 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Net.Requests.dll
+1471497484 pid=4216 tid=23812 NtClose rcx=0x378 bytes=0 
+1471497484 pid=4216 tid=23812 NtClose rcx=0x374 bytes=0 
+1471497484 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF77300 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Net.Primitives.dll
+1471497484 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF769C0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Net.Primitives.dll
+1471497484 pid=4216 tid=23812 NtClose rcx=0x37C bytes=0 
+1471497484 pid=4216 tid=23812 NtClose rcx=0x378 bytes=0 
+1471497484 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF78350 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Net.WebHeaderCollection.dll
+1471497484 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF77A10 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Net.WebHeaderCollection.dll
+1471497484 pid=4216 tid=23812 NtClose rcx=0x380 bytes=0 
+1471497484 pid=4216 tid=23812 NtClose rcx=0x37C bytes=0 
+1471497484 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C180 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\HandyControl.dll
+1471497484 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B840 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\HandyControl.dll
+1471497484 pid=4216 tid=23812 NtClose rcx=0x384 bytes=0 
+1471497484 pid=4216 tid=23812 NtClose rcx=0x37C bytes=0 
+1471497484 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7BAD0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\ru-RU\HandyControl.resources.dll
+1471497484 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7BAD0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\ru-RU\HandyControl.resources.dll
+1471497484 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7BAD0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\ru\HandyControl.resources.dll
+1471497484 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7BAD0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\ru\HandyControl.resources.dll
+1471497500 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B8E0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.Windows.Controls.Ribbon.dll
+1471497500 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7AFA0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\System.Windows.Controls.Ribbon.dll
+1471497500 pid=4216 tid=23812 NtClose rcx=0x38C bytes=0 
+1471497500 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497500 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B410 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.Loader.dll
+1471497500 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7AAD0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.Loader.dll
+1471497500 pid=4216 tid=23812 NtClose rcx=0x394 bytes=0 
+1471497500 pid=4216 tid=23812 NtClose rcx=0x390 bytes=0 
+1471497500 pid=4216 tid=23812 NtClose rcx=0x398 bytes=0 
+1471497500 pid=4216 tid=23812 NtClose rcx=0x394 bytes=0 
+1471497500 pid=4216 tid=23812 NtClose rcx=0x390 bytes=0 
+1471497500 pid=4216 tid=23812 NtClose rcx=0x398 bytes=0 
+1471497515 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7ACF0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Diagnostics.Process.dll
+1471497515 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A3B0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Diagnostics.Process.dll
+1471497515 pid=4216 tid=23812 NtClose rcx=0x3A4 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x3A0 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x3A4 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x3A0 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497515 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497531 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B960 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\PresentationFramework.Aero2.dll
+1471497531 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B020 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\PresentationFramework.Aero2.dll
+1471497531 pid=4216 tid=23812 NtClose rcx=0x35C bytes=0 
+1471497531 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497531 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B280 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\ru-RU\PresentationFramework.Aero2.resources.dll
+1471497531 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B280 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\ru-RU\PresentationFramework.Aero2.resources.dll
+1471497531 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B280 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\ru\PresentationFramework.Aero2.resources.dll
+1471497531 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B280 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\ru\PresentationFramework.Aero2.resources.dll
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x354 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x35C bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x354 bytes=0 
+1471497546 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7AAC0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+1471497546 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A180 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+1471497546 pid=4216 tid=23812 NtClose rcx=0x3A0 bytes=0 
+1471497546 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497562 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7AAC0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+1471497562 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A180 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3A0 bytes=0 
+1471497562 pid=4216 tid=23812 NtClose rcx=0x388 bytes=0 
+1471497562 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79E40 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+1471497562 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79500 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+1471497562 pid=4216 tid=23812 NtClose rcx=0x344 bytes=0 
+1471497562 pid=4216 tid=23812 NtClose rcx=0x370 bytes=0 
+1471497562 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF76B30 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.EntityFrameworkCore.dll
+1471497562 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF761F0 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.EntityFrameworkCore.dll
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3BC bytes=0 
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3B8 bytes=0 
+1471497562 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79E40 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.EntityFrameworkCore.Relational.dll
+1471497562 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79500 bytes=0 \??\D:\GPTAnna\06_Projects\2026-11-24\d-coworkann\work\lab03-source\CoWorkly\bin\Release\net8.0-windows\Microsoft.EntityFrameworkCore.Relational.dll
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3BC bytes=0 
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3B8 bytes=0 
+1471497562 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79C60 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Console.dll
+1471497562 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79320 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Console.dll
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3BC bytes=0 
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3B8 bytes=0 
+1471497562 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=0 
+1471497562 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF79750 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.IO.Pipes.dll
+1471497562 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF78E10 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.IO.Pipes.dll
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3D4 bytes=0 
+1471497562 pid=4216 tid=23812 NtClose rcx=0x3BC bytes=0 
+1471497562 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF77950 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Security.AccessControl.dll
+1471497562 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF77010 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Security.AccessControl.dll
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3D8 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3D4 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF773F0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Security.Principal.Windows.dll
+1471497578 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF76AB0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Security.Principal.Windows.dll
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3DC bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3D4 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateNamedPipeFile rcx=0x6CCF7D1C8 bytes=0 \??\pipe\coworkly-lab03-trace-b968ff53ed684471b40bc00fb9ed3255
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B260 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Threading.Overlapped.dll
+1471497578 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A920 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Threading.Overlapped.dll
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3E4 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3E0 bytes=0 
+1471497578 pid=4216 tid=23812 NtSetInformationFile rcx=0x3D4 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7BF80 bytes=0 \??\C:\WINDOWS\system32\ru-RU\tzres.dll.mui
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F8 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3FC bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B320 bytes=0 \??\C:\WINDOWS\globalization\icu\zoneinfo64.res
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7B5F0 bytes=0 \??\C:\WINDOWS\globalization\icu\windowsZones.res
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C480 bytes=0 \??\C:\WINDOWS\SYSTEM32\tzres.dll
+1471497578 pid=4216 tid=23812 NtClose rcx=0x404 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B8C0 bytes=0 \??\C:\Program Files\WindowsApps\Microsoft.LanguageExperiencePackru-RU_26100.173.281.0_neutral__8wekyb3d8bbwe\Windows\SYSTEM32\ru-RU\c3930aa42b1db7e48c4c407c1029b4f1\tzres.dll.mui
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x404 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C480 bytes=0 \??\C:\WINDOWS\SYSTEM32\tzres.dll
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x404 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x404 bytes=0 
+1471497578 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7B8C0 bytes=0 \??\C:\Program Files\WindowsApps\Microsoft.LanguageExperiencePackru-RU_26100.173.281.0_neutral__8wekyb3d8bbwe\Windows\SYSTEM32\ru-RU\c3930aa42b1db7e48c4c407c1029b4f1\tzres.dll.mui
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x404 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C670 bytes=0 \??\C:\WINDOWS\system32\ru-RU\tzres.dll.mui
+1471497578 pid=4216 tid=23812 NtClose rcx=0x3F0 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x408 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C670 bytes=0 \??\C:\WINDOWS\system32\ru-RU\tzres.dll.mui
+1471497578 pid=4216 tid=23812 NtClose rcx=0x40C bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x410 bytes=0 
+1471497578 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7C670 bytes=0 \??\C:\WINDOWS\system32\ru-RU\tzres.dll.mui
+1471497578 pid=4216 tid=23812 NtClose rcx=0x414 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x418 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x404 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x404 bytes=0 
+1471497578 pid=4216 tid=23812 NtClose rcx=0x414 bytes=0 
+1471497609 pid=4216 tid=23812 NtClose rcx=0x414 bytes=0 
+1471497609 pid=4216 tid=23812 NtClose rcx=0x414 bytes=0 
+1471497609 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=96 
+1471499000 pid=4216 tid=23812 NtClose rcx=0x45C bytes=0 
+1471499000 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=65 
+1471499000 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7A630 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Text.Json.dll
+1471499000 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79CF0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Text.Json.dll
+1471499000 pid=4216 tid=23812 NtClose rcx=0x464 bytes=0 
+1471499000 pid=4216 tid=23812 NtClose rcx=0x460 bytes=0 
+1471499000 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=4 
+1471499062 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=60 
+1471499062 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=44 
+1471499062 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=62 
+1471499062 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=42 
+1471499265 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=63 
+1471499265 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7A8C0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Text.Encodings.Web.dll
+1471499265 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79F80 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Text.Encodings.Web.dll
+1471499265 pid=4216 tid=23812 NtClose rcx=0x478 bytes=0 
+1471499265 pid=4216 tid=23812 NtClose rcx=0x474 bytes=0 
+1471499265 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF74560 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.Intrinsics.dll
+1471499265 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF73C20 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Runtime.Intrinsics.dll
+1471499265 pid=4216 tid=23812 NtClose rcx=0x484 bytes=0 
+1471499265 pid=4216 tid=23812 NtClose rcx=0x480 bytes=0 
+1471499265 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF78660 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Numerics.Vectors.dll
+1471499265 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF77D20 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Numerics.Vectors.dll
+1471499265 pid=4216 tid=23812 NtClose rcx=0x480 bytes=0 
+1471499265 pid=4216 tid=23812 NtClose rcx=0x460 bytes=0 
+1471499265 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7A810 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Reflection.Emit.Lightweight.dll
+1471499265 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79ED0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Reflection.Emit.Lightweight.dll
+1471499265 pid=4216 tid=23812 NtClose rcx=0x48C bytes=0 
+1471499265 pid=4216 tid=23812 NtClose rcx=0x488 bytes=0 
+1471499265 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7A810 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Reflection.Primitives.dll
+1471499265 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF79ED0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Reflection.Primitives.dll
+1471499265 pid=4216 tid=23812 NtClose rcx=0x494 bytes=0 
+1471499265 pid=4216 tid=23812 NtClose rcx=0x490 bytes=0 
+1471499281 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7AA10 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Reflection.Emit.ILGeneration.dll
+1471499281 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A0D0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Reflection.Emit.ILGeneration.dll
+1471499281 pid=4216 tid=23812 NtClose rcx=0x4A0 bytes=0 
+1471499281 pid=4216 tid=23812 NtClose rcx=0x49C bytes=0 
+1471499296 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=38 
+1471499296 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=4 
+1471499296 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=60 
+1471499296 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=49 
+1471499296 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=62 
+1471499296 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=47 
+1471499484 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=63 
+1471499484 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=38 
+1471499484 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=4 
+1471499484 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=60 
+1471499484 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=44 
+1471499484 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=62 
+1471499484 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=42 
+1471499671 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=63 
+1471499671 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=38 
+1471499671 pid=4216 tid=23812 NtReadFile rcx=0x3D4 bytes=4 
+1471499671 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=60 
+1471499671 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=36 
+1471499671 pid=4216 tid=23812 NtClose rcx=0x3D4 bytes=0 
+1471499671 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=39 
+1471499671 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7D350 bytes=0 \??\<TRACE_DIR>\.coworkly-adce57ca0f7c4159a3bfdab92e8e95a4.tmp
+1471499671 pid=4216 tid=23812 NtWriteFile rcx=0x4A4 bytes=76 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4A4 bytes=0 
+1471499687 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7D558 bytes=0 \??\<TRACE_DIR>\.coworkly-adce57ca0f7c4159a3bfdab92e8e95a4.tmp
+1471499687 pid=4216 tid=23812 NtSetInformationFile rcx=0x494 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x494 bytes=0 
+1471499687 pid=4216 tid=23812 NtWriteFile rcx=0xD0 bytes=40 
+1471499687 pid=4216 tid=23812 NtCreateFile rcx=0x6CCF7AF30 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Diagnostics.Tracing.dll
+1471499687 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7A5F0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.26\System.Diagnostics.Tracing.dll
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4A8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x494 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x394 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x39C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x1B8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x1B8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x39C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x39C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x39C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x39C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4A8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x488 bytes=0 
+1471499687 pid=4216 tid=13100 NtClose rcx=0x2AC bytes=0 
+1471499687 pid=4216 tid=13100 NtClose rcx=0x2A8 bytes=0 
+1471499687 pid=4216 tid=13100 NtClose rcx=0x350 bytes=0 
+1471499687 pid=4216 tid=13100 NtClose rcx=0x3C4 bytes=0 
+1471499687 pid=4216 tid=13100 NtClose rcx=0x414 bytes=0 
+1471499687 pid=4216 tid=13100 NtClose rcx=0x494 bytes=0 
+1471499687 pid=4216 tid=13100 NtOpenFile rcx=0x6CD87DFA0 bytes=0 \??\C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.26\vcruntime140_cor3.dll
+1471499687 pid=4216 tid=13100 NtClose rcx=0x414 bytes=0 
+1471499687 pid=4216 tid=13100 NtClose rcx=0x494 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x478 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x478 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x478 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x478 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x478 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x394 bytes=0 
+1471499687 pid=4216 tid=23812 NtOpenFile rcx=0x6CCF7DC48 bytes=0 \??\C:\WINDOWS\system32\rpcss.dll
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4AC bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x39C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x478 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4C4 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4CC bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4CC bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4D0 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4D0 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4D4 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4D4 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4D0 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4D0 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4D8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4D4 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x478 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4AC bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x278 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x3B0 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x3AC bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x354 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x3A4 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x3A8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x300 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x2F8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x2B8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x2C4 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x2D4 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x29C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x390 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x1B0 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x1AC bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x1A8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x1E8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x194 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x18C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x190 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x188 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x16C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x170 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x174 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x178 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x17C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x184 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x180 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x14C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x150 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x148 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x144 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x138 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x134 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x64 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x140 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x13C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0xF8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x4A8 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0xF4 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0xEC bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0xF0 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x124 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x10C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x110 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x114 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x118 bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x11C bytes=0 
+1471499687 pid=4216 tid=23812 NtClose rcx=0x120 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0x12C bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0x128 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0x108 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0xE4 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0xE8 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0xC0 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0xB0 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0xB8 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0xBC bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0x60 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0x90 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0x94 bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0x8C bytes=0 
+1471499703 pid=4216 tid=23812 NtClose rcx=0x68 bytes=0 
+EXIT code=0

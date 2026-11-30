@@ -1,30 +1,29 @@
 name: Build
-
 on:
   push:
-    branches: [ master, main ]
+    branches: [master, main, quality03-kovalenko]
   pull_request:
-    branches: [ master, main ]
-
+  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * 1'
 jobs:
-  build:
-    name: Build CoWorkly
+  analysis:
     runs-on: windows-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-
-      - name: Restore dependencies
-        run: dotnet restore CoWorkly/CoWorkly.csproj
-
-      - name: Build project
-        run: dotnet build CoWorkly/CoWorkly.csproj --configuration Release --no-restore
-
-      - name: Run tests
-        run: dotnet test CoWorkly.Tests/CoWorkly.Tests.csproj --configuration Release --verbosity normal
+      - name: Restore with dependency gate
+        run: dotnet restore CoWorkly.Tests/CoWorkly.Tests.csproj -p:WarningsAsErrors=NU1504
+      - name: Analyze release
+        run: dotnet build CoWorkly.Tests/CoWorkly.Tests.csproj --no-restore --no-incremental -c Release -warnaserror:CA1806,CS8602
+      - name: Test
+        run: dotnet test CoWorkly.Tests/CoWorkly.Tests.csproj --no-build -c Release
+      - name: Test Docker failure handling
+        shell: pwsh
+        run: ./docs/quality03/Check-Docker.ps1
+      - name: Check IPC and failure paths
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: ./docs/lab03/Observe-Lab03.ps1

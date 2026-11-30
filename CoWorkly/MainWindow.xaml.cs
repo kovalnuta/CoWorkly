@@ -1,4 +1,4 @@
-﻿using CoWorkly.Models;
+using CoWorkly.Models;
 using CoWorkly.ViewModels;
 using System;
 using System.Windows;
@@ -15,6 +15,46 @@ namespace CoWorkly
             InitializeComponent();
             DataContext = new MainViewModel();
         }
+
+        private async void ExportRoom_Click(object sender, RoutedEventArgs e)
+        {
+            var viewModel = (MainViewModel)DataContext;
+            if (viewModel.SelectedRoom is not { } room || viewModel.Seats.Count == 0)
+            {
+                viewModel.StatusMessage = "В комнате нет мест для экспорта.";
+                return;
+            }
+
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                Filter = "CSV (*.csv)|*.csv",
+                FileName = $"room-{room.Id}.csv",
+                AddExtension = true,
+                DefaultExt = ".csv"
+            };
+            if (dialog.ShowDialog(this) != true)
+                return;
+
+            var snapshot = viewModel.Seats.Select(seat => new CoWorkly.Services.RoomSeatSnapshot(
+                seat.SeatId, seat.SeatNumber, seat.Status switch
+                {
+                    SeatStatus.MyBooking => CoWorkly.Services.RoomSeatState.MyBooking,
+                    SeatStatus.Busy => CoWorkly.Services.RoomSeatState.Busy,
+                    _ => CoWorkly.Services.RoomSeatState.Free
+                })).ToArray();
+
+            try
+            {
+                await Task.Run(() => CoWorkly.Services.RoomSnapshotExporter.Write(dialog.FileName, snapshot));
+                viewModel.StatusMessage = $"CSV сохранён. Мест: {snapshot.Length}.";
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or ArgumentException)
+            {
+                MessageBox.Show(this, $"Не удалось сохранить CSV.\n{ex.Message}",
+                    "Экспорт комнаты", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
 
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
