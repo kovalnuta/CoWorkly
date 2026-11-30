@@ -13,8 +13,8 @@ services:
       POSTGRES_PASSWORD: coworkly_pass
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      # только с этого компьютера; 5433, чтобы не пересекаться с локальным PostgreSQL на 5432
-      - "127.0.0.1:5433:5432"
+      # только с этого компьютера; 15433, чтобы не пересекаться с локальным PostgreSQL
+      - "127.0.0.1:15433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:

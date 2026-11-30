@@ -117,7 +117,7 @@ namespace CoWorkly.Data
             if (code == 0)
                 return null;
 
-            // Контейнер coworkly_db или порт 5433 заняты контейнером из другой папки проекта
+            // Контейнер coworkly_db или внешний порт PostgreSQL заняты контейнером из другой папки проекта
             if (output.Contains("already in use", StringComparison.OrdinalIgnoreCase) ||
                 output.Contains("port is already allocated", StringComparison.OrdinalIgnoreCase))
             {

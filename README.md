@@ -32,7 +32,7 @@
 
 ## База данных (PostgreSQL в Docker)
 
-Нужен только установленный **Docker Desktop**. Настраивать файлы не нужно: строка подключения лежит в `CoWorkly/appsettings.json` и совпадает с `docker-compose.yml` (порт **5433**).
+Нужен только установленный **Docker Desktop**. Настраивать файлы не нужно: строка подключения лежит в `CoWorkly/appsettings.json` и совпадает с `docker-compose.yml` (порт **15433**). При обновлении с порта 5433 запустите `docker compose up -d --wait` из папки проекта, чтобы обновить контейнер с сохранением данных в томе.
 
 При запуске программа сама:
 - запускает Docker Desktop и контейнер `coworkly_db` (`docker compose up -d --wait`), если база не отвечает;
