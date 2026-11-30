@@ -1,0 +1,5 @@
+PASS conflict | info --format {{.ServerVersion}} -> compose up -d --wait | Не удалось запустить контейнер базы данных:
+port is already allocated
+PASS down | info --format {{.ServerVersion}} -> compose down -v | Не удалось удалить базу проекта:
+fixture down failure
+PASS ok | info --format {{.ServerVersion}} -> compose down -v -> compose up -d --wait | 

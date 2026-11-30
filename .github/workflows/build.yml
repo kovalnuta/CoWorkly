@@ -20,6 +20,9 @@ jobs:
         run: dotnet build CoWorkly.Tests/CoWorkly.Tests.csproj --no-restore --no-incremental -c Release -warnaserror:CA1806,CS8602
       - name: Test
         run: dotnet test CoWorkly.Tests/CoWorkly.Tests.csproj --no-build -c Release
+      - name: Test Docker failure handling
+        shell: pwsh
+        run: ./docs/quality03/Check-Docker.ps1
       - name: Check IPC and failure paths
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: pwsh

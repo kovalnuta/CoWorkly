@@ -1,0 +1,82 @@
+[
+  {
+    "ref": "87b3f8d",
+    "operators": {
+      "=": 3,
+      "EnsureDockerRunning": 1,
+      "if": 4,
+      "!=": 1,
+      "return": 4,
+      "Docker": 3,
+      "==": 2,
+      "Contains": 2,
+      "||": 1,
+      "+": 1,
+      "LastLines": 1
+    },
+    "operands": {
+      "dockerProblem": 3,
+      "null": 3,
+      "code": 4,
+      "output": 5,
+      "\"compose up -d --wait\"": 2,
+      "composeDirectory": 3,
+      "120": 2,
+      "0": 2,
+      "\"already in use\"": 1,
+      "StringComparison": 2,
+      "OrdinalIgnoreCase": 2,
+      "\"port is already allocated\"": 1,
+      "$\"rm -f {ContainerName}\"": 1,
+      "30": 1,
+      "\"Не удалось запустить контейнер базы данных:\\n\"": 1
+    },
+    "n1": 11,
+    "n2": 15,
+    "N1": 23,
+    "N2": 33,
+    "n": 26,
+    "N": 56,
+    "V": 263.22462421590114,
+    "D": 12.1,
+    "E": 3185.0179530124037,
+    "B": 0.08774154140530038,
+    "CC": 6
+  },
+  {
+    "ref": "7217612",
+    "operators": {
+      "=": 2,
+      "EnsureDockerRunning": 1,
+      "if": 2,
+      "!=": 1,
+      "return": 3,
+      "Docker": 1,
+      "==": 1,
+      "+": 1,
+      "LastLines": 1
+    },
+    "operands": {
+      "dockerProblem": 3,
+      "null": 2,
+      "code": 2,
+      "output": 2,
+      "\"compose up -d --wait\"": 1,
+      "composeDirectory": 1,
+      "120": 1,
+      "0": 1,
+      "\"Не удалось запустить контейнер базы данных:\\n\"": 1
+    },
+    "n1": 9,
+    "n2": 9,
+    "N1": 13,
+    "N2": 14,
+    "n": 18,
+    "N": 27,
+    "V": 112.58797503894243,
+    "D": 7.0,
+    "E": 788.115825272597,
+    "B": 0.03752932501298081,
+    "CC": 3
+  }
+]
