@@ -156,7 +156,7 @@ namespace CoWorkly
                     "База данных не отвечает.\n\nЗапустите Docker Desktop и в папке проекта выполните:\ndocker compose up -d\n\n" + details,
                 DbStatus.Rejected =>
                     "База данных отклонила пользователя или пароль.\n\nВ папке проекта выполните:\n" +
-                    "docker rm -f coworkly_db\ndocker compose down -v\ndocker compose up -d\n\n" + details,
+                    "docker compose down -v\ndocker compose up -d\n\n" + details,
                 _ => "Не удалось подключиться к базе данных:\n" + details
             });
             return false;

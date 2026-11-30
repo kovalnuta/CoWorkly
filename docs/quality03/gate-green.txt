@@ -1,0 +1,11 @@
+  Определение проектов для восстановления...
+  Восстановлен D:\CoworkAnn\CoWorkly.Tests\CoWorkly.Tests.csproj (за 376 мс).
+  Восстановлен D:\CoworkAnn\CoWorkly\CoWorkly.csproj (за 350 мс).
+  CoWorkly -> D:\CoworkAnn\CoWorkly\bin\Release\net8.0-windows\CoWorkly.dll
+  CoWorkly.Tests -> D:\CoworkAnn\CoWorkly.Tests\bin\Release\net8.0-windows\CoWorkly.Tests.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:08.94

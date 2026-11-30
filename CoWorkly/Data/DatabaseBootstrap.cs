@@ -103,8 +103,8 @@ namespace CoWorkly.Data
         }
 
         /// <summary>
-        /// Запускает контейнер базы. При необходимости запускает Docker Desktop и убирает
-        /// контейнер с тем же именем, оставшийся от другой копии проекта.
+        /// Запускает контейнер базы. При необходимости запускает Docker Desktop и сообщает о конфликте, если занят
+        /// контейнер с тем же именем.
         /// </summary>
         /// <returns><c>null</c> при успехе, иначе понятное описание проблемы.</returns>
         public static string? StartContainer(string composeDirectory)
@@ -116,16 +116,6 @@ namespace CoWorkly.Data
             var (code, output) = Docker("compose up -d --wait", composeDirectory, 120);
             if (code == 0)
                 return null;
-
-            // Контейнер coworkly_db или внешний порт PostgreSQL заняты контейнером из другой папки проекта
-            if (output.Contains("already in use", StringComparison.OrdinalIgnoreCase) ||
-                output.Contains("port is already allocated", StringComparison.OrdinalIgnoreCase))
-            {
-                Docker($"rm -f {ContainerName}", composeDirectory, 30);
-                (code, output) = Docker("compose up -d --wait", composeDirectory, 120);
-                if (code == 0)
-                    return null;
-            }
 
             return "Не удалось запустить контейнер базы данных:\n" + LastLines(output);
         }
@@ -141,8 +131,9 @@ namespace CoWorkly.Data
             if (dockerProblem != null)
                 return dockerProblem;
 
-            Docker($"rm -f {ContainerName}", composeDirectory, 30);
-            Docker("compose down -v", composeDirectory, 60);
+            var (stopCode, stopOutput) = Docker("compose down -v", composeDirectory, 60);
+            if (stopCode != 0)
+                return "Не удалось удалить базу проекта:\n" + LastLines(stopOutput);
 
             var (code, output) = Docker("compose up -d --wait", composeDirectory, 180);
             return code == 0 ? null : "Не удалось пересоздать базу данных:\n" + LastLines(output);
