@@ -71,6 +71,30 @@ public sealed class ExportDiagnosticsTests(ITestOutputHelper output) : IDisposab
         }
     }
 
+    [Fact]
+    public void CompleteOfflineSnapshotExportsWithoutDatabaseConnection()
+    {
+        RoomSeatSnapshot[] cached = [Seat("offline-A1")];
+        RoomSnapshotExporter.Write(Target, cached);
+        Assert.Equal(["seat_id,number,status", "42,\"offline-A1\",Free"], File.ReadAllLines(Target));
+    }
+
+    [Fact]
+    public void PartialRefreshPreservesPreviouslyExportedCompleteSnapshot()
+    {
+        RoomSnapshotExporter.Write(Target, [Seat("old-A1")]);
+        var previousCsv = File.ReadAllBytes(Target);
+        IEnumerable<RoomSeatSnapshot> Partial()
+        {
+            yield return Seat("new-B1");
+            throw new IOException("refresh interrupted");
+        }
+
+        Assert.Throws<IOException>(() => RoomSnapshotExporter.Write(Target, Partial()));
+        Assert.Equal(previousCsv, File.ReadAllBytes(Target));
+        Assert.Equal(Target, Assert.Single(Directory.GetFiles(folder)));
+    }
+
     private void CheckRollback()
     {
         Assert.Equal(Previous, File.ReadAllBytes(Target));
