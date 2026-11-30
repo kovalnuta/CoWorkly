@@ -177,7 +177,9 @@ namespace CoWorkly.Data
 
         private static (int Code, string Output) Docker(string arguments, string? workingDirectory, int timeoutSeconds)
         {
-            var info = new ProcessStartInfo("docker", arguments)
+            // The test host supplies its fixture path before invoking the real bootstrap methods.
+            var executable = AppContext.GetData("CoWorkly.DockerExecutable") as string ?? "docker";
+            var info = new ProcessStartInfo(executable, arguments)
             {
                 UseShellExecute = false,
                 CreateNoWindow = true,
