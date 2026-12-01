@@ -13,7 +13,10 @@ namespace CoWorkly
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = new MainViewModel();
+            var model = new MainViewModel();
+            DataContext = model;
+            model.MapChanged += RenderMap;
+            RenderMap();
         }
 
         private async void ExportRoom_Click(object sender, RoutedEventArgs e)
