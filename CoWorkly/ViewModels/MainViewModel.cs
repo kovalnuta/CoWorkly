@@ -34,6 +34,8 @@ namespace CoWorkly.ViewModels
         [ObservableProperty] private int _maxRow = 1;
         [ObservableProperty] private int _maxColumn = 1;
 
+        public event Action? MapChanged;
+
         public MainViewModel()
         {
             LoadCurrentUser();
@@ -50,7 +52,7 @@ namespace CoWorkly.ViewModels
                 return;
             }
 
-            CurrentUserName = $"👤 {user.Username} ({user.Role})";
+            CurrentUserName = $"{user.Username} ({user.Role})";
         }
 
         private void LoadFloors()
@@ -61,8 +63,9 @@ namespace CoWorkly.ViewModels
             Floors.Clear();
             foreach (var f in floors) Floors.Add(f);
             CurrentLevel = 1;
-            Breadcrumb = "🏢 Коворкинг → Выберите этаж";
+            Breadcrumb = "Коворкинг";
             StatusMessage = $"Доступно этажей: {floors.Count}";
+            MapChanged?.Invoke();
         }
 
         [RelayCommand]
@@ -78,17 +81,19 @@ namespace CoWorkly.ViewModels
             Rooms.Clear();
             foreach (var r in rooms) Rooms.Add(r);
             CurrentLevel = 2;
-            Breadcrumb = $"🏢 Коворкинг → Этаж {floor.Number}";
+            Breadcrumb = $"Коворкинг   / Этаж {floor.Number}";
             StatusMessage = $"Комнат на этаже: {rooms.Count}";
+            MapChanged?.Invoke();
         }
 
         [RelayCommand]
         private void SelectRoom(Room room)
         {
             SelectedRoom = room;
-            LoadSeats(room.Id);
+
             CurrentLevel = 3;
-            Breadcrumb = $"🏢 Коворкинг → Этаж {SelectedFloor?.Number} → {room.Name}";
+            Breadcrumb = $"Коворкинг   / Этаж {SelectedFloor?.Number} / {room.Name}";
+            LoadSeats(room.Id);
         }
 
         private void LoadSeats(int roomId)
@@ -122,6 +127,7 @@ namespace CoWorkly.ViewModels
                 {
                     SeatId = seat.Id,
                     SeatNumber = seat.Number,
+                    BookingId = booking?.Id,
                     Row = seat.Row,
                     Column = seat.Column
                 };
@@ -140,7 +146,7 @@ namespace CoWorkly.ViewModels
                 else
                 {
                     display.Status = SeatStatus.Busy;
-                    display.DisplayText = booking.User?.Username.Substring(0, 1) ?? "?";
+                    display.DisplayText = "×";
                     display.Tooltip = $"Занято: {booking.User?.Username} до {booking.EndTime.ToLocalTime():HH:mm}";
                 }
 
@@ -149,6 +155,7 @@ namespace CoWorkly.ViewModels
 
             var freeCount = Seats.Count(s => s.Status == SeatStatus.Free);
             StatusMessage = $"Свободно мест: {freeCount} из {Seats.Count}";
+            MapChanged?.Invoke();
         }
 
         [RelayCommand]
@@ -165,56 +172,58 @@ namespace CoWorkly.ViewModels
         }
 
         [RelayCommand]
-        private void SelectSeat(SeatDisplay seat)
+        private void Refresh()
         {
-            var currentUserId = Session.CurrentUser?.Id ?? 0;
-            if (currentUserId == 0) return;
+            if (CurrentLevel == 3 && SelectedRoom != null) LoadSeats(SelectedRoom.Id);
+        }
 
+        public void ChangeBooking(SeatDisplay seat)
+        {
+            if (Session.CurrentUser is not { } user || SelectedRoom is null) return;
             using var scope = App.ServiceProvider.CreateScope();
-            var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-            var nowUtc = DateTime.UtcNow;
-            var activeBooking = context.Bookings
-                .FirstOrDefault(b => b.SeatId == seat.SeatId &&
-                                     b.StartTime <= nowUtc &&
-                                     b.EndTime > nowUtc);
-
-            if (activeBooking != null)
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            string message;
+            try
             {
-                if (activeBooking.UserId == currentUserId)
+                using var transaction = db.Database.BeginTransaction();
+                // Serialize booking changes for this seat across open application windows.
+                db.Seats.FromSqlInterpolated($"SELECT * FROM \"CoWorkly\".\"Seats\" WHERE \"Id\" = {seat.SeatId} FOR UPDATE")
+                    .AsNoTracking().ToList();
+                var now = DateTime.UtcNow;
+                var active = db.Bookings.FirstOrDefault(b => b.SeatId == seat.SeatId && b.StartTime <= now && b.EndTime > now);
+                if (seat.Status == SeatStatus.MyBooking && active?.UserId == user.Id && active.Id == seat.BookingId)
                 {
-                    context.Bookings.Remove(activeBooking);
-                    context.SaveChanges();
-                    StatusMessage = $"✓ Бронь места {seat.SeatNumber} отменена";
+                    db.Bookings.Remove(active);
+                    message = $"Бронирование отменено. Место {seat.SeatNumber} снова свободно.";
+                }
+                else if (seat.Status == SeatStatus.Free && active == null)
+                {
+                    var end = now.AddHours(2);
+                    db.Bookings.Add(new Booking { SeatId = seat.SeatId, UserId = user.Id, StartTime = now, EndTime = end });
+                    message = $"Бронирование подтверждено. {SelectedRoom.Name}, место {seat.SeatNumber} — до {end.ToLocalTime():HH:mm}.";
                 }
                 else
                 {
-                    StatusMessage = $"⛔ Место {seat.SeatNumber} занято";
-                    return;
+                    message = "Статус места изменился. Проверьте обновлённую схему.";
                 }
+                db.SaveChanges();
+                transaction.Commit();
             }
-            else
+            catch (Exception ex) when (ex is DbUpdateException or Npgsql.NpgsqlException)
             {
-                var newBooking = new Booking
-                {
-                    UserId = currentUserId,
-                    SeatId = seat.SeatId,
-                    StartTime = nowUtc,
-                    EndTime = nowUtc.AddHours(2)
-                };
-                context.Bookings.Add(newBooking);
-                context.SaveChanges();
-                StatusMessage = $"✓ Место {seat.SeatNumber} забронировано до {newBooking.EndTime.ToLocalTime():HH:mm}";
+                StatusMessage = "Не удалось подтвердить операцию. Обновите места и проверьте состояние брони.";
+                return;
             }
-
-            if (SelectedRoom != null) LoadSeats(SelectedRoom.Id);
+            try { Refresh(); }
+            catch (Npgsql.NpgsqlException) { message += " Обновите схему при восстановлении связи."; }
+            StatusMessage = message;
         }
     }
-
     public enum SeatStatus { Free, MyBooking, Busy }
 
     public partial class SeatDisplay : ObservableObject
     {
+        public int? BookingId { get; set; }
         public int SeatId { get; set; }
         public string SeatNumber { get; set; } = string.Empty;
         public int Row { get; set; }

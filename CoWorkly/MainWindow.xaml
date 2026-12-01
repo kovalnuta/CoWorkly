@@ -18,6 +18,27 @@
     WindowStartupLocation="CenterScreen"
     WindowStyle="None">
 
+    <Window.Resources>
+        <Style x:Key="MapButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value><ControlTemplate TargetType="Button">
+                    <Border x:Name="Tile" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="2" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#F6C981"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#FFDB84"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
     <!--  Растягивание окна за любой край и угол (рамка 6 px)  -->
     <WindowChrome.WindowChrome>
         <WindowChrome
@@ -183,260 +204,46 @@
                 </StackPanel>
             </Grid>
 
-            <!--  Заголовок страницы: назад, путь, обновить  -->
-            <DockPanel Grid.Row="1" Margin="44,12,44,24" Grid.ColumnSpan="2">
-                <Button
-                    Margin="0,0,16,0"
-                    VerticalAlignment="Center"
-                    Command="{Binding GoBackCommand}"
-                    Content="← Назад"
-                    DockPanel.Dock="Left">
-                    <Button.Style>
-                        <Style BasedOn="{StaticResource GhostButton}" TargetType="Button">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding CurrentLevel}" Value="1">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
-
-                <!--  Обновить — только на уровне мест (FR-06)  -->
-                <Button
-                    VerticalAlignment="Center"
-                    Command="{Binding RefreshCommand}"
-                    Content="⟳  Обновить"
-                    DockPanel.Dock="Right"
-                    ToolTip="Перечитать занятость мест">
-                    <Button.Style>
-                        <Style BasedOn="{StaticResource GhostButton}" TargetType="Button">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding CurrentLevel}" Value="3">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                </Button>
-
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock
-                        FontSize="24"
-                        FontWeight="SemiBold"
-                        Foreground="{DynamicResource PrimaryTextBrush}"
-                        Text="{Binding Breadcrumb}"
-                        TextTrimming="CharacterEllipsis" />
-                    <TextBlock
-                        Margin="0,6,0,0"
-                        FontSize="13"
-                        Foreground="{DynamicResource SecondaryTextBrush}"
-                        Text="Выберите этаж, комнату и место" />
+            <DockPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="30,18,30,15">
+                <Button x:Name="BackButton" DockPanel.Dock="Left" Content="← Назад" Margin="0,0,18,0" VerticalAlignment="Center" Style="{StaticResource GhostButton}" Command="{Binding GoBackCommand}"/>
+                <StackPanel>
+                    <TextBlock Text="{Binding Breadcrumb}" Foreground="#536B63" FontSize="13"/>
+                    <TextBlock x:Name="PageTitle" FontSize="28" FontWeight="SemiBold" Foreground="#18392E"/>
                 </StackPanel>
             </DockPanel>
-
-            <!--  Содержимое  -->
-            <ScrollViewer
-                Grid.Row="2"
-                Padding="44,0,44,16"
-                HorizontalScrollBarVisibility="Disabled"
-                VerticalScrollBarVisibility="Auto" Grid.ColumnSpan="2">
-                <Grid>
-
-                    <!--  УРОВЕНЬ 1: ЭТАЖИ  -->
-                    <ItemsControl Margin="0,0,-16,0" ItemsSource="{Binding Floors}">
-                        <ItemsControl.Style>
-                            <Style TargetType="ItemsControl">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CurrentLevel}" Value="1">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </ItemsControl.Style>
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <UniformGrid Columns="3" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Button
-                                    Height="200"
-                                    Margin="0,0,16,16"
-                                    Command="{Binding DataContext.SelectFloorCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                    CommandParameter="{Binding}"
-                                    Style="{StaticResource CardButton}">
-                                    <StackPanel>
-                                        <Border
-                                            Width="40"
-                                            Height="40"
-                                            HorizontalAlignment="Left"
-                                            Background="{DynamicResource LightPrimaryBrush}"
-                                            CornerRadius="10">
-                                            <TextBlock
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center"
-                                                FontSize="18"
-                                                Text="🏢" />
-                                        </Border>
-                                        <TextBlock
-                                            Margin="0,18,0,0"
-                                            FontSize="22"
-                                            FontWeight="SemiBold"
-                                            Foreground="{DynamicResource PrimaryTextBrush}"
-                                            Text="{Binding Number, StringFormat='Этаж {0}'}" />
-                                        <TextBlock
-                                            Margin="0,6,0,0"
-                                            FontSize="13"
-                                            Foreground="{DynamicResource SecondaryTextBrush}"
-                                            Text="{Binding Description}"
-                                            TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </Button>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <!--  УРОВЕНЬ 2: КОМНАТЫ  -->
-                    <ItemsControl Margin="0,0,-16,0" ItemsSource="{Binding Rooms}">
-                        <ItemsControl.Style>
-                            <Style TargetType="ItemsControl">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CurrentLevel}" Value="2">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </ItemsControl.Style>
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <UniformGrid Columns="3" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Button
-                                    Height="132"
-                                    Margin="0,0,16,16"
-                                    Command="{Binding DataContext.SelectRoomCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                    CommandParameter="{Binding}"
-                                    Style="{StaticResource CardButton}">
-                                    <DockPanel>
-                                        <Border
-                                            Width="40"
-                                            Height="40"
-                                            VerticalAlignment="Top"
-                                            Background="{DynamicResource SecondaryRegionBrush}"
-                                            CornerRadius="10"
-                                            DockPanel.Dock="Left">
-                                            <TextBlock
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center"
-                                                FontSize="18"
-                                                Text="🚪" />
-                                        </Border>
-                                        <StackPanel Margin="14,0,0,0">
-                                            <TextBlock
-                                                FontSize="16"
-                                                FontWeight="SemiBold"
-                                                Foreground="{DynamicResource PrimaryTextBrush}"
-                                                Text="{Binding Name}"
-                                                TextWrapping="Wrap" />
-                                            <TextBlock
-                                                Margin="0,6,0,0"
-                                                FontSize="12.5"
-                                                Foreground="{DynamicResource SecondaryTextBrush}"
-                                                Text="{Binding Capacity, StringFormat='Вместимость: {0} чел.'}" />
-                                        </StackPanel>
-                                    </DockPanel>
-                                </Button>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <!--  УРОВЕНЬ 3: МЕСТА  -->
+            <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="30,0,30,18">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="240"/></Grid.ColumnDefinitions>
+                <Border x:Name="MapSurface" Background="#193D33" CornerRadius="14" Padding="16">
+                    <Grid>
+                        <Grid.Background><DrawingBrush TileMode="Tile" Viewport="0,0,24,24" ViewportUnits="Absolute" Viewbox="0,0,24,24" ViewboxUnits="Absolute">
+                            <DrawingBrush.Drawing><GeometryDrawing Geometry="M 0,24 L 0,0 24,0"><GeometryDrawing.Pen><Pen Brush="#305247" Thickness="0.7"/></GeometryDrawing.Pen></GeometryDrawing></DrawingBrush.Drawing>
+                        </DrawingBrush></Grid.Background>
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+                                <Canvas x:Name="Map" Width="560" Height="340"/>
+                            </Viewbox>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+                <ScrollViewer Grid.Column="1" Margin="22,0,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
-                        <StackPanel.Style>
-                            <Style TargetType="StackPanel">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CurrentLevel}" Value="3">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </StackPanel.Style>
-
-                        <!--  Легенда  -->
-                        <StackPanel Margin="0,0,0,16" Orientation="Horizontal">
-                            <Border Background="{DynamicResource SeatFreeBrush}" Style="{StaticResource LegendDot}" />
-                            <TextBlock Style="{StaticResource LegendText}" Text="Свободно" />
-                            <Border Background="{DynamicResource SeatMineBrush}" Style="{StaticResource LegendDot}" />
-                            <TextBlock Style="{StaticResource LegendText}" Text="Моя бронь" />
-                            <Border Background="{DynamicResource SeatBusyBrush}" Style="{StaticResource LegendDot}" />
-                            <TextBlock Style="{StaticResource LegendText}" Text="Занято" />
+                        <TextBlock x:Name="DetailTitle" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#193D33"/>
+                        <TextBlock x:Name="DetailText" Margin="0,8,0,16" FontSize="14" TextWrapping="Wrap" Foreground="#50665F"/>
+                        <StackPanel x:Name="RoomDirectory"/>
+                        <Button x:Name="BookButton" Style="{StaticResource PrimaryButton}" Click="Booking_Click"/>
+                        <StackPanel x:Name="SeatTools" Margin="0,16,0,0">
+                            <TextBlock FontWeight="SemiBold" Text="Места на схеме"/>
+                            <TextBlock Margin="0,8,0,0" Text="□   Свободно"/>
+                            <TextBlock Margin="0,5,0,0" Text="✓   Моя бронь"/>
+                            <TextBlock Margin="0,5,0,12" Text="×   Занято"/>
+                            <Button Content="Обновить места" Style="{StaticResource GhostButton}" Command="{Binding RefreshCommand}" Margin="0,4"/>
+                            <Button Content="Сохранить CSV" Style="{StaticResource GhostButton}" Click="ExportRoom_Click" Margin="0,4"/>
                         </StackPanel>
-
-                        <Button
-                            Margin="0,0,0,16"
-                            HorizontalAlignment="Left"
-                            Click="ExportRoom_Click"
-                            Content="Сохранить CSV"
-                            Style="{StaticResource GhostButton}" />
-
-                        <!--  Сетка мест  -->
-                        <Border
-                            Padding="24"
-                            HorizontalAlignment="Left"
-                            Background="{DynamicResource RegionBrush}"
-                            BorderBrush="{DynamicResource BorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="12">
-                            <ItemsControl ItemsSource="{Binding Seats}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <UniformGrid Columns="{Binding DataContext.MaxColumn, RelativeSource={RelativeSource AncestorType=Window}}" Rows="{Binding DataContext.MaxRow, RelativeSource={RelativeSource AncestorType=Window}}" />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Button
-                                            Command="{Binding DataContext.SelectSeatCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                            CommandParameter="{Binding}"
-                                            Content="{Binding DisplayText}"
-                                            Style="{StaticResource SeatButton}"
-                                            ToolTip="{Binding Tooltip}" />
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Border>
                     </StackPanel>
-                </Grid>
-            </ScrollViewer>
-
-            <!--  Статусная строка  -->
-            <Border
-                Grid.Row="2"
-                Padding="44,10"
-                Background="{DynamicResource SecondaryRegionBrush}" Grid.ColumnSpan="2" Margin="0,591,0,0" Grid.RowSpan="2">
-                <DockPanel>
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        DockPanel.Dock="Right"
-                        FontSize="11.5"
-                        Foreground="{DynamicResource ThirdlyTextBrush}"
-                        Text="{Binding AppVersion}" />
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="12.5"
-                        Foreground="{DynamicResource SecondaryTextBrush}"
-                        Text="{Binding StatusMessage}"
-                        TextTrimming="CharacterEllipsis" />
-                </DockPanel>
+                </ScrollViewer>
+            </Grid>
+            <Border Grid.Row="3" Grid.ColumnSpan="2" Background="#EAF2ED" Padding="30,12">
+                <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#214C3D" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
             </Border>
         </Grid>
     </Border>

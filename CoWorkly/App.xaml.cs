@@ -188,56 +188,50 @@ namespace CoWorkly
 
         private static void SeedData(AppDbContext db)
         {
-            if (db.Users.Any()) return;
+            using var transaction = db.Database.BeginTransaction();
+            db.Database.ExecuteSqlRaw("SELECT pg_advisory_xact_lock(741116203)");
+            if (!db.Users.Any())
+            {
+                db.Users.AddRange(
+                    new User { Username = "Anna", Email = "anna@coworkly.com", Role = "Admin", PasswordHash = PasswordHasher.Hash("Passw0rd!") },
+                    new User { Username = "Kirill", Email = "kirill@coworkly.com", Role = "Client", PasswordHash = PasswordHasher.Hash("Passw0rd!") });
+            }
 
-            db.Users.AddRange(
-                new User
+            var floors = db.Floors.OrderBy(f => f.Id).ToList();
+            var rooms = db.Rooms.ToList();
+            string[] descriptions = ["Open space и переговорные", "Рабочие зоны", "VIP-зона и кухня",
+                "Студии и мастерские", "Обучение и конференции", "Библиотека и отдых"];
+            foreach (var group in BuildingDirectory.Rooms.GroupBy(r => r.Number / 100))
+            {
+                var floor = floors.FirstOrDefault(f => f.Number == group.Key);
+                if (floor == null)
                 {
-                    Username = "Anna",
-                    Email = "anna@coworkly.com",
-                    Role = "Admin",
-                    PasswordHash = PasswordHasher.Hash("Passw0rd!")
-                },
-                new User
-                {
-                    Username = "Kirill",
-                    Email = "kirill@coworkly.com",
-                    Role = "Client",
-                    PasswordHash = PasswordHasher.Hash("Passw0rd!")
+                    floor = new Floor { Number = group.Key, Description = descriptions[group.Key - 1] };
+                    db.Floors.Add(floor);
+                    db.SaveChanges();
                 }
-            );
+                foreach (var entry in group)
+                {
+                    var existing = rooms.FirstOrDefault(r => r.FloorId == floor.Id && r.Name.StartsWith($"{entry.Number}:"));
+                    if (existing != null)
+                    {
+                        if (entry.PreviousName != null && existing.Name == $"{entry.Number}: {entry.PreviousName}")
+                        {
+                            existing.Name = $"{entry.Number}: {entry.Name}";
+                            existing.Type = entry.Type;
+                        }
+                        continue;
+                    }
+                    var room = new Room { FloorId = floor.Id, Name = $"{entry.Number}: {entry.Name}",
+                        Type = entry.Type, Capacity = entry.Rows * entry.Columns };
+                    db.Rooms.Add(room);
+                    db.SaveChanges();
+                    AddSeats(db, room.Id, entry.Rows, entry.Columns, entry.Prefix);
+                }
+            }
             db.SaveChanges();
-
-            var floor1 = new Floor { Number = 1, Description = "Open space и переговорные" };
-            var floor2 = new Floor { Number = 2, Description = "Рабочие зоны" };
-            var floor3 = new Floor { Number = 3, Description = "VIP-зона и кухня" };
-            db.Floors.AddRange(floor1, floor2, floor3);
-            db.SaveChanges();
-
-            var room101 = new Room { FloorId = floor1.Id, Name = "101: Open Space А", Type = "open_space", Capacity = 12 };
-            var room102 = new Room { FloorId = floor1.Id, Name = "102: Переговорная «Токио»", Type = "meeting_room", Capacity = 6 };
-            var room103 = new Room { FloorId = floor1.Id, Name = "103: Phone Booth", Type = "phone_booth", Capacity = 2 };
-
-            var room201 = new Room { FloorId = floor2.Id, Name = "201: Open Space Б", Type = "open_space", Capacity = 16 };
-            var room202 = new Room { FloorId = floor2.Id, Name = "202: Переговорная «Париж»", Type = "meeting_room", Capacity = 4 };
-
-            var room301 = new Room { FloorId = floor3.Id, Name = "301: VIP-зона", Type = "open_space", Capacity = 8 };
-            var room302 = new Room { FloorId = floor3.Id, Name = "302: Кухня-лаунж", Type = "kitchen", Capacity = 10 };
-
-            db.Rooms.AddRange(room101, room102, room103, room201, room202, room301, room302);
-            db.SaveChanges();
-
-            AddSeats(db, room101.Id, rows: 3, columns: 4, prefix: "A");
-            AddSeats(db, room102.Id, rows: 2, columns: 3, prefix: "T");
-            AddSeats(db, room103.Id, rows: 1, columns: 2, prefix: "PB");
-            AddSeats(db, room201.Id, rows: 4, columns: 4, prefix: "B");
-            AddSeats(db, room202.Id, rows: 2, columns: 2, prefix: "P");
-            AddSeats(db, room301.Id, rows: 2, columns: 4, prefix: "V");
-            AddSeats(db, room302.Id, rows: 2, columns: 5, prefix: "K");
-
-            db.SaveChanges();
+            transaction.Commit();
         }
-
         private static void AddSeats(AppDbContext db, int roomId, int rows, int columns, string prefix)
         {
             for (int r = 1; r <= rows; r++)
