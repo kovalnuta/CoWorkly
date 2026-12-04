@@ -52,6 +52,7 @@ namespace CoWorkly
 
                 context.Database.Migrate();
                 SeedData(context);
+                if (RememberedLogin.Local.Restore(context) is { } user) Session.SignIn(user);
             }
             catch (Exception ex)
             {
@@ -60,7 +61,8 @@ namespace CoWorkly
                 return;
             }
 
-            new LoginWindow().Show();
+            Window initialWindow = Session.IsAuthenticated ? new MainWindow() : new LoginWindow();
+            initialWindow.Show();
         }
 
         /// <summary>

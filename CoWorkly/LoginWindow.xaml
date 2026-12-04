@@ -1,4 +1,4 @@
-﻿<Window
+<Window
     x:Class="CoWorkly.LoginWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -21,6 +21,32 @@
 
 
     <!--  Появление окнаь проявление подъём на 16 px  -->
+    <Window.Resources>
+        <!-- Интерьер рабочего места, масштабируется вместе с окном. -->
+        <DrawingImage x:Key="WorkspaceInterior">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#F6EBDA" Geometry="M0,0 H360 V160 H0Z"/>
+                    <GeometryDrawing Brush="#EBCEAC" Geometry="M0,132 H360 V160 H0Z"/>
+                    <GeometryDrawing Brush="#62796D" Geometry="M30,132 V66 A49,49 0 0 1 128,66 V132Z"/>
+                    <GeometryDrawing Brush="#DCE8DF" Geometry="M35,127 V66 A44,44 0 0 1 123,66 V127Z"/>
+                    <GeometryDrawing Brush="#F9C17D" Geometry="M44,70 A15,15 0 1 0 74,70 A15,15 0 1 0 44,70"/>
+                    <GeometryDrawing Brush="#A2BCAE" Geometry="M35,102 Q58,81 82,98 Q103,108 123,81 V127 H35Z"/>
+                    <GeometryDrawing Brush="#62796D" Geometry="M77,20 H81 V128 H77Z M34,78 H124 V82 H34Z"/>
+                    <GeometryDrawing Brush="#DAC3A0" Geometry="M142,130 V86 A35,35 0 0 1 212,86 V130Z"/>
+                    <GeometryDrawing Brush="#F9F3E9" Geometry="M148,130 V87 A29,29 0 0 1 206,87 V130Z"/>
+                    <GeometryDrawing Brush="#875843" Geometry="M103,107 H274 V114 H103Z M112,114 H118 L116,151 H110Z M260,114 H266 L269,151 H263Z"/>
+                    <GeometryDrawing Brush="#344D44" Geometry="M164,83 H195 L200,105 H169Z M156,105 H200 V107 H156Z"/>
+                    <GeometryDrawing Brush="#BB674B" Geometry="M217,99 H228 V107 H217Z"/>
+                    <GeometryDrawing Brush="#A6503A" Geometry="M142,110 Q142,106 147,106 H166 Q171,106 171,112 L168,129 H145Z M145,129 H179 V134 H145Z"/>
+                    <GeometryDrawing Brush="#5F5848" Geometry="M148,134 H152 L148,153 H144Z M172,134 H176 L180,153 H176Z"/>
+                    <GeometryDrawing Brush="#657F61" Geometry="M303,117 Q277,110 279,87 Q299,91 304,109 Q287,75 303,56 Q314,83 305,105 Q314,77 332,77 Q332,98 307,115Z"/>
+                    <GeometryDrawing Brush="#BB7053" Geometry="M290,113 H319 L314,139 H296Z"/>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+    </Window.Resources>
+
     <Window.Triggers>
         <EventTrigger RoutedEvent="Loaded">
             <BeginStoryboard>
@@ -131,19 +157,61 @@
             </Grid>
 
             <!--  Содержимое  -->
-            <ScrollViewer
+            <Grid x:Name="WelcomePanel" Grid.Row="1" Background="#FBF8F1">
+                <StackPanel MaxWidth="440" Margin="30,16" VerticalAlignment="Center">
+                    <TextBlock Text="CoWorkly" FontFamily="Georgia" FontSize="54" Foreground="#263E34"/>
+                    <TextBlock Text="Бронирование рабочих мест" FontSize="16" Foreground="#53685D" Margin="2,2,0,20"/>
+                    <Image Source="{StaticResource WorkspaceInterior}" Stretch="Uniform"
+                           AutomationProperties.Name="Рабочее место у арочного окна"/>
+                    <TextBlock Text="Выберите комнату и свободное место на карте коворкинга." TextWrapping="Wrap" FontSize="16" Foreground="#384A40" Margin="0,18,0,18"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="OpenLogin" Content="Вход" Height="46" Click="OpenAccount_Click" Style="{StaticResource PrimaryButton}"/>
+                        <Button x:Name="OpenRegistration" Grid.Column="2" Content="Регистрация" Height="46" Click="OpenAccount_Click" Style="{StaticResource GhostButton}"/>
+                    </Grid>
+                    <Border Height="1" Background="#DAD6C9" Margin="0,22,0,8"/>
+                    <Button x:Name="OpenAbout" Click="OpenAbout_Click" Style="{StaticResource GhostButton}" HorizontalContentAlignment="Stretch" Background="Transparent">
+                        <DockPanel LastChildFill="True">
+                            <TextBlock DockPanel.Dock="Right" Text="→" Foreground="#566E60"/>
+                            <TextBlock Text="О проекте"/>
+                        </DockPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <Grid x:Name="AboutPanel" Grid.Row="1" Background="#FBF8F1" Visibility="Collapsed">
+                <StackPanel MaxWidth="440" Margin="30,16" VerticalAlignment="Center">
+                    <Button x:Name="AboutBack" Content="←  На главный экран" Click="Welcome_Click" Style="{StaticResource GhostButton}" HorizontalAlignment="Left"/>
+                    <TextBlock Text="О проекте" FontFamily="Georgia" FontSize="42" Foreground="#263E34" Margin="0,20,0,8"/>
+                    <TextBlock Text="CoWorkly помогает выбрать место для работы ещё до прихода в коворкинг." TextWrapping="Wrap" FontSize="18" Foreground="#384A40"/>
+                    <Border BorderBrush="#BD775A" BorderThickness="3,0,0,0" Padding="14,0,0,0" Margin="0,20,0,22">
+                        <TextBlock Text="Откройте этаж, загляните в комнату и выберите свободное место. Если планы изменятся, бронь можно отменить прямо на карте." TextWrapping="Wrap" FontSize="15" Foreground="#53685D"/>
+                    </Border>
+                    <Border Height="1" Background="#DAD6C9"/>
+                    <TextBlock Text="Разработчики" FontFamily="Georgia" FontSize="24" Foreground="#263E34" Margin="0,15,0,9"/>
+                    <TextBlock Text="Анна Коваленко" FontSize="16" Foreground="#384A40"/>
+                    <TextBlock Text="К. И. Поручиков" FontSize="16" Foreground="#384A40" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <ScrollViewer x:Name="AccountForm" Visibility="Collapsed"
                 Grid.Row="1"
                 Padding="44,12,44,36"
                 HorizontalScrollBarVisibility="Disabled"
                 VerticalScrollBarVisibility="Auto">
                 <StackPanel MaxWidth="380">
 
+                    <Button x:Name="AccountBack" Content="← На главный экран" HorizontalAlignment="Left"
+                            Margin="0,0,0,12" Style="{StaticResource GhostButton}" Click="Welcome_Click"/>
+
                     <!--  Заголовок  -->
                     <TextBlock
                         FontSize="24"
                         FontWeight="SemiBold"
                         Foreground="{DynamicResource PrimaryTextBrush}"
-                        Text="Вход в аккаунт" />
+                        x:Name="FormTitle" Text="Вход в аккаунт" />
                     <TextBlock
                         Margin="0,6,0,28"
                         FontSize="13"
@@ -311,6 +379,33 @@
                     </TextBlock>
                 </StackPanel>
             </ScrollViewer>
+            <Grid x:Name="RegistrationSuccess" Grid.RowSpan="2" Visibility="Collapsed"
+                  Background="#5523322A" KeyboardNavigation.TabNavigation="Cycle">
+                <Border Width="320" MaxWidth="{Binding ActualWidth, ElementName=Root}" Padding="22"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="{DynamicResource RegionBrush}" CornerRadius="16">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="26" ShadowDepth="4" Opacity="0.22"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <DockPanel>
+                            <Border Width="36" Height="36" Margin="0,0,12,0" CornerRadius="18"
+                                    Background="{DynamicResource LightPrimaryBrush}">
+                                <Path Width="18" Height="14" Stretch="Uniform" HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" Data="M 2,10 L 8,16 L 23,2" StrokeThickness="3"
+                                      Stroke="{DynamicResource DarkPrimaryBrush}" StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            </Border>
+                            <TextBlock Text="Аккаунт создан" VerticalAlignment="Center" FontSize="20"
+                                       FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        </DockPanel>
+                        <TextBlock x:Name="WelcomeMessage" Margin="0,12,0,18" FontSize="14" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" AutomationProperties.LiveSetting="Polite"/>
+                        <Button x:Name="ContinueButton" Width="88" Height="36" HorizontalAlignment="Right"
+                                Style="{StaticResource PrimaryButton}" Content="ОК" IsDefault="True" Click="Continue_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
         </Grid>
     </Border>
 </Window>
