@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -67,6 +67,31 @@ namespace CoWorkly
         }
 
 
+        private void OpenAccount_Click(object sender, RoutedEventArgs e)
+        {
+            SwitchContent(AccountForm, WelcomePanel, true);
+            bool login = sender == OpenLogin;
+            SelectTab(login, false);
+            AccountForm.UpdateLayout();
+            UpdateIndicator(false);
+            if (login) LoginUsernameBox.Focus();
+            else RegUsernameBox.Focus();
+        }
+
+        private void OpenAbout_Click(object sender, RoutedEventArgs e)
+        {
+            SwitchContent(AboutPanel, WelcomePanel, true);
+            AboutBack.Focus();
+        }
+
+        private void Welcome_Click(object sender, RoutedEventArgs e)
+        {
+            SwitchContent(WelcomePanel, sender == AboutBack ? AboutPanel : AccountForm, true);
+            if (sender == AboutBack) OpenAbout.Focus();
+            else if (_isLoginTab) OpenLogin.Focus();
+            else OpenRegistration.Focus();
+        }
+
         private void LoginTab_Click(object sender, RoutedEventArgs e) => SelectTab(true, true);
         private void RegTab_Click(object sender, RoutedEventArgs e) => SelectTab(false, true);
 
@@ -74,6 +99,7 @@ namespace CoWorkly
         {
             if (_isLoginTab == login && animate) return;
             _isLoginTab = login;
+            FormTitle.Text = login ? "Вход в аккаунт" : "Регистрация";
 
             LoginTabBtn.Tag = login ? "Active" : null;
             RegTabBtn.Tag = login ? null : "Active";
@@ -95,6 +121,7 @@ namespace CoWorkly
 
             if (!animate)
             {
+                IndicatorTranslate.BeginAnimation(TranslateTransform.XProperty, null);
                 IndicatorTranslate.X = targetX;
                 return;
             }
@@ -110,36 +137,23 @@ namespace CoWorkly
 
         private static void SwitchContent(FrameworkElement show, FrameworkElement hide, bool animate)
         {
-            if (!animate)
-            {
-                show.Visibility = Visibility.Visible;
-                hide.Visibility = Visibility.Collapsed;
-                return;
-            }
-
-            if (hide.Visibility == Visibility.Visible)
-            {
-                var fadeOut = new DoubleAnimation(0, TimeSpan.FromMilliseconds(140));
-                fadeOut.Completed += (_, _) => hide.Visibility = Visibility.Collapsed;
-                hide.BeginAnimation(UIElement.OpacityProperty, fadeOut);
-            }
-
+            hide.IsEnabled = false;
+            show.IsEnabled = true;
             show.Visibility = Visibility.Visible;
-            show.Opacity = 0;
+            show.BeginAnimation(UIElement.OpacityProperty, null);
+            show.Opacity = 1;
+            var slide = new TranslateTransform();
+            show.RenderTransform = slide;
 
-            if (show.RenderTransform is not TranslateTransform)
-                show.RenderTransform = new TranslateTransform();
+            hide.Visibility = Visibility.Collapsed;
+            if (!animate || !SystemParameters.ClientAreaAnimation) return;
 
-            var tr = (TranslateTransform)show.RenderTransform;
-            tr.Y = 8;
-
-            var dur = TimeSpan.FromMilliseconds(240);
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-
-            show.BeginAnimation(UIElement.OpacityProperty,
-                new DoubleAnimation(1, dur) { EasingFunction = ease });
-            tr.BeginAnimation(TranslateTransform.YProperty,
-                new DoubleAnimation(0, dur) { EasingFunction = ease });
+            var duration = TimeSpan.FromMilliseconds(260);
+            show.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, duration)
+                { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
+            slide.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(10, 0, duration)
+                { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
         }
 
         //  Вход 
@@ -162,7 +176,7 @@ namespace CoWorkly
                 return;
             }
 
-            Session.SignIn(result.User!);
+            CompleteSignIn(result.User!);
             OpenMainWindow();
         }
 
@@ -190,15 +204,19 @@ namespace CoWorkly
                 return;
             }
 
-            Session.SignIn(result.User!);
-            // Окно сообщения в стиле HandyControl
-            HandyControl.Controls.MessageBox.Success(
-                $"Добро пожаловать, {result.User!.Username}!",
-                "Аккаунт создан");
-            OpenMainWindow();
+            CompleteSignIn(result.User!);
+            ShowRegistrationSuccess(result.User!.Username);
         }
 
+        private void ShowRegistrationSuccess(string username)
+        {
+            AccountForm.IsEnabled = false;
+            WelcomeMessage.Text = $"Добро пожаловать, {username}!";
+            RegistrationSuccess.Visibility = Visibility.Visible;
+            ContinueButton.Focus();
+        }
 
+        private void Continue_Click(object sender, RoutedEventArgs e) => OpenMainWindow();
 
         private static void ShowError(TextBlock block, string? message)
         {
@@ -221,6 +239,17 @@ namespace CoWorkly
             ShowError(RegEmailError, null);
             ShowError(RegPasswordError, null);
             ShowError(RegConfirmError, null);
+        }
+
+        private void CompleteSignIn(CoWorkly.Models.User user)
+        {
+            try { RememberedLogin.Local.Save(user); }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or System.Security.Cryptography.CryptographicException)
+            {
+                System.Windows.MessageBox.Show(this, "Вход выполнен. При следующем запуске может потребоваться пароль.",
+                    "Не удалось запомнить вход", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            Session.SignIn(user);
         }
 
         private void OpenMainWindow()

@@ -61,6 +61,13 @@ namespace CoWorkly
 
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
+            try { CoWorkly.Services.RememberedLogin.Local.Forget(); }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, "Не удалось удалить сохранённый вход. Проверьте доступ к профилю Windows и повторите выход.",
+                    "Выход из аккаунта", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             Session.SignOut();
 
             var login = new LoginWindow();
