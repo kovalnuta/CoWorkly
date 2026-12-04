@@ -50,10 +50,10 @@ public partial class MainWindow
         selectedSeat = null;
         Map.Children.Clear();
         RoomDirectory.Children.Clear();
-        MapSurface.Background = Ink(Model.CurrentLevel == 2 ? "#F0EEE6" : "#193D33");
+        MapSurface.Background = Ink(Model.CurrentLevel != 3 ? "#F0EEE6" : "#193D33");
         var backdrop = (Grid)MapSurface.Child;
         if (backdrop.Background.IsFrozen) backdrop.Background = backdrop.Background.Clone();
-        backdrop.Background.Opacity = Model.CurrentLevel == 2 ? 0.06 : 1;
+        backdrop.Background.Opacity = Model.CurrentLevel != 3 ? 0.06 : 1;
         Map.Width = 560;
         Map.Height = 340;
         BackButton.Visibility = Model.CurrentLevel == 1 ? Visibility.Collapsed : Visibility.Visible;
@@ -73,41 +73,18 @@ public partial class MainWindow
         DetailTitle.Text = "Выберите этаж";
         DetailText.Text = Model.Floors.Count == 0 ? "В здании пока нет доступных этажей." :
             "Нажмите на этаж здания, чтобы открыть план комнат.";
-        var floors = Model.Floors.OrderByDescending(f => f.Number).ToArray();
-        Map.Height = 96 + floors.Length * 84;
-        Block(43, 26, 474, 7, "#BDDAC8");
-        Block(52, 33, 456, floors.Length * 84 + 12, "#719988");
-        for (int i = 0; i < floors.Length; i++)
+        var floors = Model.Floors.OrderBy(f => f.Number).ToArray();
+        if (floors.Length == 0) return;
+        var building = new BuildingElevation(floors);
+        Map.Width = building.Width;
+        Map.Height = building.Height;
+        building.Draw(Map, floor => Model.SelectFloorCommand.Execute(floor), floor =>
         {
-            var floor = floors[i];
-            var band = new DockPanel();
-            var windows = new UniformFacade();
-            DockPanel.SetDock(windows, Dock.Right);
-            band.Children.Add(windows);
-            var title = new StackPanel();
-            title.Children.Add(Label($"Этаж {floor.Number}", 20, "#173C31"));
-            title.Children.Add(Label(floor.Description, 12, "#325A49"));
-            band.Children.Add(title);
-            Tile(58, 39 + i * 84, 444, 78, band, i % 2 == 0 ? "#D5E6D7" : "#BFD9CA",
-                "#9DBFAD", $"Этаж {floor.Number}. {floor.Description}", () => Model.SelectFloorCommand.Execute(floor));
-        }
-        var ground = 47 + floors.Length * 84;
-        Block(30, ground, 500, 3, "#A2C8AF");
-        Place(Label("↑  Главный вход", 14, "#C6DFCF"), 225, ground+9);
+            if (Model.CurrentLevel != 1) return;
+            DetailTitle.Text = floor == null ? "Выберите этаж" : $"Этаж {floor.Number}";
+            DetailText.Text = floor?.Description ?? "Нажмите на этаж здания, чтобы открыть план комнат.";
+        });
     }
-
-    private sealed class UniformFacade : StackPanel
-    {
-        public UniformFacade()
-        {
-            Orientation = Orientation.Horizontal;
-            VerticalAlignment = VerticalAlignment.Center;
-            for (int i = 0; i < 5; i++)
-                Children.Add(new Border { Width = 19, Height = 30, Margin = new Thickness(2),
-                    Background = Ink("#436C5D"), BorderBrush = Ink("#8BB29C"), BorderThickness = new Thickness(2,2,2,5) });
-        }
-    }
-
     private void DrawFloor()
     {
         PageTitle.Text = $"План этажа {Model.SelectedFloor?.Number}";
