@@ -140,12 +140,13 @@ internal sealed class FloorCutaway(Room[] rooms, int floorNumber)
         }
     }
 
+    internal static string FloorColor(string type) => type switch { "library" or "lounge"=>"#C3A481","garden"=>"#AFB394",
+            "recording" or "phone_booth"=>"#A3B5B5","meeting_room"=>"#D1B68B",_=>type is "kitchen" or "workshop" or "studio" ? "#C9C8BB" : "#D7C6A7"};
+
     private void DrawRoom(Room room,double x,double y,bool rear,bool first,bool last)
     {
         bool tile=room.Type is "kitchen" or "workshop" or "studio";
-        var floor=room.Type switch { "library" or "lounge"=>"#C3A481","garden"=>"#AFB394",
-            "recording" or "phone_booth"=>"#A3B5B5","meeting_room"=>"#D1B68B",_=>tile?"#C9C8BB":"#D7C6A7"};
-        Top(x,y,Bay,Depth,0,floor);
+        Top(x,y,Bay,Depth,0,FloorColor(room.Type));
         for(int i=1;i<9;i++)
         {
             double px=x+i*12;

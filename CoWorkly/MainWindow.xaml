@@ -37,6 +37,56 @@
                 </ControlTemplate></Setter.Value>
             </Setter>
         </Style>
+        <SolidColorBrush x:Key="MapSeatFree" Color="#D1E6D5"/>
+        <SolidColorBrush x:Key="MapSeatMine" Color="#F3C77F"/>
+        <SolidColorBrush x:Key="MapSeatBusy" Color="#52695F"/>
+        <Style x:Key="MapSeatButton" TargetType="Button" BasedOn="{StaticResource MapButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Grid x:Name="Chair" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform><ScaleTransform/></Grid.RenderTransform>
+                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="2" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                </Border>
+                                <Border x:Name="Halo" Margin="-3" CornerRadius="10" BorderThickness="3"
+                                        BorderBrush="White" Visibility="Hidden" IsHitTestVisible="False"/>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Halo" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Halo" Property="BorderThickness" Value="2"/>
+                                <Setter TargetName="Chair" Property="RenderTransform">
+                                    <Setter.Value><ScaleTransform ScaleX="1.07" ScaleY="1.07"/></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Halo" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SeatLegendItem" TargetType="ContentControl">
+            <Setter Property="Margin" Value="0,6,0,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="24" Height="18" CornerRadius="4" Background="{TemplateBinding Background}">
+                                <Border Height="2" Margin="4,0,4,3" VerticalAlignment="Bottom"
+                                        CornerRadius="1" Background="#49304438"/>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <WindowChrome.WindowChrome>
@@ -228,10 +278,14 @@
                         <StackPanel x:Name="RoomDirectory"/>
                         <Button x:Name="BookButton" Style="{StaticResource PrimaryButton}" Click="Booking_Click"/>
                         <StackPanel x:Name="SeatTools" Margin="0,16,0,0">
-                            <TextBlock FontWeight="SemiBold" Text="Места на схеме"/>
-                            <TextBlock Margin="0,8,0,0" Text="□   Свободно"/>
-                            <TextBlock Margin="0,5,0,0" Text="✓   Моя бронь"/>
-                            <TextBlock Margin="0,5,0,12" Text="×   Занято"/>
+                            <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="10" Padding="14,12" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="Места на схеме" Margin="0,0,0,3"/>
+                                    <ContentControl Style="{StaticResource SeatLegendItem}" Background="{StaticResource MapSeatFree}" Content="Свободно"/>
+                                    <ContentControl Style="{StaticResource SeatLegendItem}" Background="{StaticResource MapSeatMine}" Content="Моя бронь"/>
+                                    <ContentControl Style="{StaticResource SeatLegendItem}" Background="{StaticResource MapSeatBusy}" Content="Занято"/>
+                                </StackPanel>
+                            </Border>
                             <Button Content="Обновить места" Style="{StaticResource GhostButton}" Command="{Binding RefreshCommand}" Margin="0,4"/>
                             <Button Content="Сохранить CSV" Style="{StaticResource GhostButton}" Click="ExportRoom_Click" Margin="0,4"/>
                         </StackPanel>
