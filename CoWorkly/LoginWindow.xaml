@@ -20,7 +20,6 @@
     WindowStyle="None">
 
 
-    <!--  Появление окнаь проявление подъём на 16 px  -->
     <Window.Resources>
         <!-- Интерьер рабочего места, масштабируется вместе с окном. -->
         <DrawingImage x:Key="WorkspaceInterior">
@@ -101,7 +100,6 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!--  Заголовок окна  -->
             <Grid
                 Grid.Row="0"
                 Height="40"
@@ -156,7 +154,6 @@
                 </StackPanel>
             </Grid>
 
-            <!--  Содержимое  -->
             <Grid x:Name="WelcomePanel" Grid.Row="1" Background="#FBF8F1">
                 <StackPanel MaxWidth="440" Margin="30,16" VerticalAlignment="Center">
                     <TextBlock Text="CoWorkly" FontFamily="Georgia" FontSize="54" Foreground="#263E34"/>
@@ -206,7 +203,6 @@
                     <Button x:Name="AccountBack" Content="← На главный экран" HorizontalAlignment="Left"
                             Margin="0,0,0,12" Style="{StaticResource GhostButton}" Click="Welcome_Click"/>
 
-                    <!--  Заголовок  -->
                     <TextBlock
                         FontSize="24"
                         FontWeight="SemiBold"
@@ -218,7 +214,6 @@
                         Foreground="{DynamicResource SecondaryTextBrush}"
                         Text="Рабочее пространство CoWorkly" />
 
-                    <!--  белая плашка ездит под активной кнопкой  -->
                     <Border
                         Height="42"
                         Margin="0,0,0,26"
@@ -262,7 +257,6 @@
 
 
                     <Grid>
-                        <!--  ВХОД  -->
                         <StackPanel x:Name="LoginPanel">
                             <hc:TextBox
                                 x:Name="LoginUsernameBox"
@@ -299,7 +293,6 @@
                                 TextWrapping="Wrap" />
                         </StackPanel>
 
-                        <!--  РЕГИСТРАЦИЯ  -->
                         <StackPanel x:Name="RegPanel" Visibility="Collapsed">
                             <hc:TextBox
                                 x:Name="RegUsernameBox"

@@ -103,7 +103,7 @@ internal static class SnapshotPipeDemo
 
         if (scenario == "stall")
         {
-            // Let the receiver's earlier deadline expire first.
+            // Получатель должен первым завершить ожидание по тайм-ауту.
             await Task.Delay(6200);
             return 0;
         }
@@ -176,7 +176,7 @@ internal static class SnapshotPipeDemo
 
     private static SafePipeHandle Duplicate(SafePipeHandle handle)
     {
-        var current = new IntPtr(-1); // Borrowed pseudo-handle of the current process.
+        var current = new IntPtr(-1); // Псевдодескриптор текущего процесса закрывать не требуется.
         if (!DuplicateHandle(current, handle, current, out var duplicate, 0, false, 2))
             throw new Win32Exception(Marshal.GetLastWin32Error());
         return duplicate;

@@ -8,7 +8,7 @@ using ShapePath = System.Windows.Shapes.Path;
 
 namespace CoWorkly;
 
-// The elevation and its interactive regions use the same projected storey outlines.
+// Контур каждого этажа определяет и рисунок, и область выбора.
 internal sealed class BuildingElevation(Floor[] floors)
 {
     private const double Length = 218, Depth = 114, Storey = 39;

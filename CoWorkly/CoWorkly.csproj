@@ -61,7 +61,6 @@
 		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
 	</ItemGroup>
 	<ItemGroup>
-		<!-- appsettings.json — настройки Docker-базы из репозитория; appsettings.Local.json — свои локальные (необязательно, в git не попадает) -->
 		<None Update="appsettings.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>

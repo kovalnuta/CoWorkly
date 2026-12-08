@@ -2,7 +2,7 @@ from collections import Counter
 from pathlib import Path
 import json, math, re, subprocess
 repo=Path(__file__).resolve().parents[2]
-# Strings are atomic operands. Operators include calls, assignments and branches.
+# Строка считается одним операндом. Вызовы, присваивания и ветвления учитываются как операторы.
 token=re.compile(r'\$?"(?:\\.|[^"\\])*"|!=|==|\|\||&&|[A-Za-z_]\w*|\d+|[+?:=]')
 def measure(ref):
     src=subprocess.check_output(['git','-C',str(repo),'show',ref+':CoWorkly/Data/DatabaseBootstrap.cs']).decode()

@@ -65,12 +65,7 @@ namespace CoWorkly
             initialWindow.Show();
         }
 
-        /// <summary>
-        /// Конфигурация: appsettings.json из репозитория (настройки Docker-базы по умолчанию)
-        /// и необязательный appsettings.Local.json для своих локальных настроек (в git не попадает).
-        /// Старый appsettings_new.json больше не читается: из-за устаревших копий с портом 5432
-        /// и другим паролем программа и падала с 28P01.
-        /// </summary>
+        // Локальные настройки подключения имеют приоритет над общими.
         public static IConfiguration BuildConfiguration(string basePath) =>
             new ConfigurationBuilder()
                 .SetBasePath(basePath)

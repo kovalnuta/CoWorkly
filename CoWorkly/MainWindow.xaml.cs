@@ -75,7 +75,6 @@ namespace CoWorkly
             Close();
         }
 
-        // ============ Chrome (как в LoginWindow) ============
 
         private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -110,7 +109,7 @@ namespace CoWorkly
                 Root.Clip = new RectangleGeometry(new Rect(0, 0, 10000, 10000), 12, 12);
                 Root.Effect = new DropShadowEffect
                 {
-                    Color = (Color)FindResource("ShadowColor"),   // цвет из Themes/Colors.xaml
+                    Color = (Color)FindResource("ShadowColor"),
                     BlurRadius = 42,
                     ShadowDepth = 0,
                     Opacity = 0.18

@@ -19,7 +19,6 @@ namespace CoWorkly
             InitializeComponent();
             Loaded += (_, _) => UpdateIndicator(false);
 
-            // Плашка вкладок подстраивается под ширину при изменении размера окна
             SizeChanged += (_, _) => UpdateIndicator(false);
         }
 
@@ -58,7 +57,7 @@ namespace CoWorkly
                 Root.Clip = new RectangleGeometry(new Rect(0, 0, 10000, 10000), 12, 12);
                 Root.Effect = new DropShadowEffect
                 {
-                    Color = (Color)FindResource("ShadowColor"),   // цвет из Themes/Colors.xaml
+                    Color = (Color)FindResource("ShadowColor"),
                     BlurRadius = 42,
                     ShadowDepth = 0,
                     Opacity = 0.18
@@ -133,7 +132,6 @@ namespace CoWorkly
             IndicatorTranslate.BeginAnimation(TranslateTransform.XProperty, anim);
         }
 
-        //  Crossfade между панелями 
 
         private static void SwitchContent(FrameworkElement show, FrameworkElement hide, bool animate)
         {
@@ -156,7 +154,6 @@ namespace CoWorkly
                 { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
         }
 
-        //  Вход 
 
         private void Login_Click(object sender, RoutedEventArgs e)
         {
@@ -180,7 +177,6 @@ namespace CoWorkly
             OpenMainWindow();
         }
 
-        // registration 
 
         private void Register_Click(object sender, RoutedEventArgs e)
         {

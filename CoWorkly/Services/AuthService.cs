@@ -25,7 +25,6 @@ namespace CoWorkly.Services
     {
         private readonly AppDbContext _context;
 
-        // Разрешённые домены для email
         private static readonly HashSet<string> AllowedDomains = new(StringComparer.OrdinalIgnoreCase)
         {
             "gmail.com",
@@ -42,10 +41,8 @@ namespace CoWorkly.Services
             "icloud.com"
         };
 
-        // Только латиница, цифры и подчёркивание
         private static readonly Regex UsernameRegex = new(@"^[A-Za-z0-9_]+$", RegexOptions.Compiled);
 
-        // Спецсимволы для пароля
         private static readonly Regex SpecialCharRegex = new(@"[!@#$%^&*()_\-+=\[\]{};:'""\\|,.<>/?~`]", RegexOptions.Compiled);
 
         public AuthService(AppDbContext context)
@@ -53,7 +50,6 @@ namespace CoWorkly.Services
             _context = context;
         }
 
-        // ---------------- ВХОД ----------------
 
         public AuthResult Login(string username, string password)
         {
@@ -80,7 +76,6 @@ namespace CoWorkly.Services
             return AuthResult.Ok(user);
         }
 
-        // ---------------- РЕГИСТРАЦИЯ ----------------
 
         public AuthResult Register(string username, string email, string password, string confirm)
         {
@@ -147,7 +142,6 @@ namespace CoWorkly.Services
             return AuthResult.Ok(user);
         }
 
-        // ---------------- ВАЛИДАЦИЯ ----------------
 
         private static string? ValidateUsernameFormat(string username)
         {
