@@ -13,24 +13,19 @@ namespace CoWorkly.ViewModels
 {
     public partial class MainViewModel : ObservableObject
     {
-        // Текущий уровень навигации
         [ObservableProperty] private int _currentLevel = 1; // 1=этажи, 2=комнаты, 3=места
 
-        // Текущие выбранные сущности
         [ObservableProperty] private Floor? _selectedFloor;
         [ObservableProperty] private Room? _selectedRoom;
 
-        // Данные для отображения
         [ObservableProperty] private ObservableCollection<Floor> _floors = new();
         [ObservableProperty] private ObservableCollection<Room> _rooms = new();
         [ObservableProperty] private ObservableCollection<SeatDisplay> _seats = new();
 
-        // Статус
         [ObservableProperty] private string _currentUserName = "Гость";
         [ObservableProperty] private string _statusMessage = "Выберите этаж";
         [ObservableProperty] private string _breadcrumb = "🏢 Коворкинг";
 
-        // Максимальные размеры для сетки мест
         [ObservableProperty] private int _maxRow = 1;
         [ObservableProperty] private int _maxColumn = 1;
 
@@ -186,7 +181,7 @@ namespace CoWorkly.ViewModels
             try
             {
                 using var transaction = db.Database.BeginTransaction();
-                // Serialize booking changes for this seat across open application windows.
+                // Блокировка места защищает от одновременного бронирования в разных окнах.
                 db.Seats.FromSqlInterpolated($"SELECT * FROM \"CoWorkly\".\"Seats\" WHERE \"Id\" = {seat.SeatId} FOR UPDATE")
                     .AsNoTracking().ToList();
                 var now = DateTime.UtcNow;

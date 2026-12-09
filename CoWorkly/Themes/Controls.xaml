@@ -1,12 +1,10 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!--  Свои стили  -->
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="Colors.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <!--  свернуть / развернуть  -->
     <Style x:Key="ChromeButton" TargetType="Button">
         <Setter Property="Width" Value="42" />
         <Setter Property="Height" Value="30" />
@@ -36,7 +34,6 @@
         </Setter>
     </Style>
 
-    <!--  Закрыть  -->
     <Style
         x:Key="CloseChromeButton"
         BasedOn="{StaticResource ChromeButton}"
@@ -61,7 +58,6 @@
         </Setter>
     </Style>
 
-    <!--  Основная кнопка  -->
     <Style x:Key="PrimaryButton" TargetType="Button">
         <Setter Property="Height" Value="46" />
         <Setter Property="Foreground" Value="White" />
@@ -160,7 +156,6 @@
         </Setter>
     </Style>
 
-    <!--  Сегмент переключателя Вход / Регистрация  -->
     <Style x:Key="SegmentButton" TargetType="Button">
         <Setter Property="Height" Value="34" />
         <Setter Property="Background" Value="Transparent" />
@@ -188,7 +183,6 @@
         </Setter>
     </Style>
 
-    <!--  Текст ошибки под полем  -->
     <Style x:Key="FieldError" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
         <Setter Property="FontSize" Value="11.5" />
@@ -197,9 +191,7 @@
         <Setter Property="Visibility" Value="Collapsed" />
     </Style>
 
-    <!--  ================== Главное окно ==================  -->
 
-    <!--  Второстепенная кнопка: Выйти, Назад, Обновить  -->
     <Style x:Key="GhostButton" TargetType="Button">
         <Setter Property="Height" Value="30" />
         <Setter Property="Padding" Value="12,0" />
@@ -232,7 +224,6 @@
         </Setter>
     </Style>
 
-    <!--  Карточка этажа / комнаты: при наведении поднимается, появляются тень и зелёная рамка  -->
     <Style x:Key="CardButton" TargetType="Button">
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Padding" Value="22" />
@@ -308,7 +299,6 @@
         </Setter>
     </Style>
 
-    <!--  Место в сетке: цвет по статусу брони (FR-06)  -->
     <Style x:Key="SeatButton" TargetType="Button">
         <Setter Property="Width" Value="62" />
         <Setter Property="Height" Value="52" />
@@ -379,7 +369,6 @@
         </Style.Triggers>
     </Style>
 
-    <!--  Легенда под заголовком комнаты  -->
     <Style x:Key="LegendDot" TargetType="Border">
         <Setter Property="Width" Value="16" />
         <Setter Property="Height" Value="16" />

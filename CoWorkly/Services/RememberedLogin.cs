@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CoWorkly.Services;
 
-/// <summary>A login ticket for the current Windows profile. Replacing a user's password invalidates the ticket.</summary>
+/// <summary>Сохранённый вход привязан к профилю Windows.</summary>
 internal sealed class RememberedLogin(string path)
 {
     internal static RememberedLogin Local { get; } = new(Path.Combine(
@@ -17,7 +17,7 @@ internal sealed class RememberedLogin(string path)
 
     private static byte[] Stamp(User user)
     {
-        // Bind the ticket to this credential without persisting the password or its database hash.
+        // Смена пароля делает сохранённый сеанс недействительным.
         return HMACSHA256.HashData(Encoding.UTF8.GetBytes(user.PasswordHash), Purpose);
     }
 

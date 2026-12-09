@@ -139,7 +139,6 @@ namespace CoWorkly.Data
             return code == 0 ? null : "Не удалось пересоздать базу данных:\n" + LastLines(output);
         }
 
-        // ---------------------------------------------------------------- Docker
 
         private static string? EnsureDockerRunning()
         {
@@ -149,7 +148,6 @@ namespace CoWorkly.Data
             if (code == -1)
                 return "Docker не найден. Установите Docker Desktop: https://www.docker.com/products/docker-desktop/";
 
-            // Docker установлен, но не запущен — пробуем запустить Docker Desktop сами
             var desktop = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
                 "Docker", "Docker", "Docker Desktop.exe");
@@ -177,7 +175,7 @@ namespace CoWorkly.Data
 
         private static (int Code, string Output) Docker(string arguments, string? workingDirectory, int timeoutSeconds)
         {
-            // The test host supplies its fixture path before invoking the real bootstrap methods.
+            // При проверке отказов тест передаёт путь к подменному процессу Docker.
             var executable = AppContext.GetData("CoWorkly.DockerExecutable") as string ?? "docker";
             var info = new ProcessStartInfo(executable, arguments)
             {
