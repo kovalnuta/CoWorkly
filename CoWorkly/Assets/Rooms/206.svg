@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="456" height="320" viewBox="0 0 456 320" xmlns="http://www.w3.org/2000/svg">
+  <title>206: Читальный зал</title>
+  <defs>
+    <pattern id="floor-grain" patternUnits="userSpaceOnUse" width="80" height="30">
+      <path d="M0,0 H80 M28,0 V15 M0,15 H80 M66,15 V30" fill="none" stroke="#917A60" stroke-width="1" stroke-opacity="0.15686" />
+    </pattern>
+  </defs>
+  <g inkscape:label="Фон" inkscape:groupmode="layer">
+    <rect x="0" y="0" width="456" height="320" rx="0" fill="#F0EEE6" />
+  </g>
+  <g>
+    <g inkscape:label="Интерьер" inkscape:groupmode="layer">
+      <rect x="12" y="14" width="432" height="286" rx="5" fill="#53635B" />
+      <rect x="19" y="21" width="418" height="272" rx="2" fill="#C3A481" />
+      <rect x="19" y="21" width="418" height="272" rx="2" fill="url(#floor-grain)" />
+      <rect x="168" y="14" width="120" height="7" rx="1" fill="#DFF1EF" />
+      <rect x="226" y="14" width="3" height="7" rx="0" fill="#849D98" />
+      <rect x="208" y="292" width="40" height="10" rx="0" fill="#EEE8DB" />
+      <rect x="208" y="258" width="4" height="38" rx="1" fill="#A38261" />
+      <text x="214" y="313" font-size="11" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="start" fill="#47584D">Вход</text>
+      <path d="M0,0 A36,36 0 0 1 36,36" fill="none" stroke="#907D65" transform="translate(210 259)" />
+      <rect x="37" y="32" width="132" height="22" rx="2" fill="#956F50" />
+      <rect x="41" y="35" width="7" height="15" rx="1" fill="#86A093" />
+      <rect x="50" y="35" width="7" height="15" rx="1" fill="#CEAA7F" />
+      <rect x="59" y="35" width="7" height="15" rx="1" fill="#86A093" />
+      <rect x="68" y="35" width="7" height="15" rx="1" fill="#CEAA7F" />
+      <rect x="77" y="35" width="7" height="15" rx="1" fill="#86A093" />
+      <rect x="86" y="35" width="7" height="15" rx="1" fill="#CEAA7F" />
+      <rect x="95" y="35" width="7" height="15" rx="1" fill="#86A093" />
+      <rect x="104" y="35" width="7" height="15" rx="1" fill="#CEAA7F" />
+      <rect x="113" y="35" width="7" height="15" rx="1" fill="#86A093" />
+      <rect x="122" y="35" width="7" height="15" rx="1" fill="#CEAA7F" />
+      <rect x="131" y="35" width="7" height="15" rx="1" fill="#86A093" />
+      <rect x="140" y="35" width="7" height="15" rx="1" fill="#CEAA7F" />
+      <rect x="149" y="35" width="7" height="15" rx="1" fill="#86A093" />
+      <rect x="405" y="41" width="24" height="24" rx="12" fill="#B78E70" />
+      <rect x="402" y="40" width="19" height="15" rx="7.5" fill="#678A71" />
+      <rect x="413" y="36" width="15" height="20" rx="7.5" fill="#91A980" />
+      <rect x="411" y="49" width="18" height="12" rx="6" fill="#557760" />
+      <rect x="59" y="124" width="338" height="39" rx="10" fill="#9B795C" />
+      <rect x="62" y="126" width="332" height="33" rx="8" fill="#E4C8A1" />
+      <rect x="219" y="135" width="18" height="12" rx="4" fill="#90A597" />
+    </g>
+    <g inkscape:label="Места · свободны" inkscape:groupmode="layer">
+      <g inkscape:label="R1" inkscape:groupmode="layer">
+        <rect x="75" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="99" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">R1</text>
+        <rect x="81" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="R2" inkscape:groupmode="layer">
+        <rect x="161" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="185" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">R2</text>
+        <rect x="167" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="R3" inkscape:groupmode="layer">
+        <rect x="247" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="271" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">R3</text>
+        <rect x="253" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="R4" inkscape:groupmode="layer">
+        <rect x="333" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="357" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">R4</text>
+        <rect x="339" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="R5" inkscape:groupmode="layer">
+        <rect x="75" y="164" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="99" y="184" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">R5</text>
+        <rect x="81" y="192" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="R6" inkscape:groupmode="layer">
+        <rect x="161" y="164" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="185" y="184" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">R6</text>
+        <rect x="167" y="192" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="R7" inkscape:groupmode="layer">
+        <rect x="247" y="164" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="271" y="184" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">R7</text>
+        <rect x="253" y="192" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="R8" inkscape:groupmode="layer">
+        <rect x="333" y="164" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="357" y="184" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">R8</text>
+        <rect x="339" y="192" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+    </g>
+  </g>
+</svg>

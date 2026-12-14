@@ -59,8 +59,11 @@
 		</PackageReference>
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
 		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
+		<PackageReference Include="SharpVectors.Wpf" Version="1.8.6" />
 	</ItemGroup>
 	<ItemGroup>
+        <InternalsVisibleTo Include="CoWorkly.Tests" />
+		<None Update="Assets/**/*.svg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 		<None Update="appsettings.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
