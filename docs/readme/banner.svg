@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title description">
+  <title id="title">CoWorkly</title>
+  <desc id="description">Бронирование рабочих мест на интерактивной карте коворкинга</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#102D29"/>
+      <stop offset=".62" stop-color="#16423C"/>
+      <stop offset="1" stop-color="#226156"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#63DCAD" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#63DCAD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="roof" x2=".95" y2="1">
+      <stop stop-color="#DAF1D4"/>
+      <stop offset="1" stop-color="#7DC7A1"/>
+    </linearGradient>
+    <linearGradient id="front" x2="0" y2="1">
+      <stop stop-color="#71B599"/>
+      <stop offset="1" stop-color="#40796D"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#C1F5D7" stroke-opacity=".10"/>
+    </pattern>
+    <pattern id="windows-front" width="48" height="27" patternUnits="userSpaceOnUse">
+      <rect x="7" y="5" width="31" height="14" rx="3" fill="#204B45"/>
+      <path d="M22 5v14" stroke="#79B9A1" stroke-width="1.5"/>
+      <path d="M9 17V7h13Z" fill="#BCEBD0" opacity=".22"/>
+    </pattern>
+    <pattern id="windows-side" width="34" height="27" patternUnits="userSpaceOnUse">
+      <rect x="5" y="5" width="22" height="14" rx="3" fill="#193D36"/>
+      <path d="M16 5v14" stroke="#578F7C" stroke-width="1.5"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="380" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0h1200v380H0z" fill="url(#background)"/>
+    <path d="M560 0h640v380H560z" fill="url(#grid)"/>
+    <ellipse cx="911" cy="166" rx="288" ry="206" fill="url(#halo)"/>
+    <path d="M0 357h1200" stroke="#95D7B3" opacity=".13"/>
+    <path d="M710 282l174-61 192 53-154 61z" fill="#0D2B26" opacity=".75"/>
+    <path d="M697 269l179-61 195 54-159 61z" fill="#5C9B84" stroke="#9BD4AF" stroke-width="2"/>
+    <path d="M697 269v7l215 54v-7z" fill="#396C60"/>
+    <path d="M912 323v7l159-61v-7z" fill="#2C5A51"/>
+    <g transform="translate(735 116) matrix(1 .26 0 1 0 0)">
+      <rect width="192" height="136" fill="url(#front)"/>
+      <rect width="192" height="132" fill="url(#windows-front)"/>
+      <rect x="65" y="109" width="62" height="27" rx="3" fill="#244B42"/>
+      <path d="M96 111v25" stroke="#A0D1AF"/>
+      <path d="M0 27h192M0 54h192M0 81h192M0 108h192" stroke="#D5EAD3" opacity=".38"/>
+    </g>
+    <g transform="translate(927 166) matrix(1 -.36 0 1 0 0)">
+      <rect width="102" height="135" fill="#4C8B77"/>
+      <rect width="102" height="132" fill="url(#windows-side)"/>
+      <path d="M0 27h102M0 54h102M0 81h102M0 108h102" stroke="#C4E7CB" opacity=".26"/>
+    </g>
+    <path d="M735 116l102-37 192 50-102 37z" fill="url(#roof)" stroke="#CDF5D8" stroke-width="2"/>
+    <path d="M777 111l61-21 133 35-58 21z" fill="#427F71" opacity=".82"/>
+    <path d="M814 102l132 35m-84-50L827 103m81 0-35 16" stroke="#B4E6CB" opacity=".65"/>
+    <g fill="#B6F1C9">
+      <circle cx="1070" cy="122" r="5"/>
+      <circle cx="1070" cy="122" r="11" fill="none" stroke="#B6F1C9" opacity=".45">
+        <animate attributeName="r" from="11" to="21" dur="1.3s"/>
+        <animate attributeName="opacity" from=".55" to=".12" dur="1.3s"/>
+      </circle>
+    </g>
+    <path d="M1070 122h50M1120 122v-30" fill="none" stroke="#B6F1C9" stroke-opacity=".52"/>
+    <g font-family="'Segoe UI', sans-serif">
+      <text x="74" y="110" fill="#AEEDD0" font-weight="650" font-size="17" letter-spacing="3">ИНТЕРАКТИВНАЯ КАРТА</text>
+      <text x="69" y="205" fill="#F2FFF8" font-weight="750" font-size="94" letter-spacing="-5">CoWorkly</text>
+      <text x="76" y="253" fill="#C5E7D7" font-size="29">Бронирование рабочих мест</text>
+      <path d="M76 287h47" stroke="#81D6AC" stroke-width="4" stroke-linecap="round"/>
+      <text x="77" y="328" fill="#C5E7D7" font-size="18">6 этажей   /   36 комнат   /   252 места</text>
+    </g>
+  </g>
+</svg>
