@@ -261,9 +261,6 @@
                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="240"/></Grid.ColumnDefinitions>
                 <Border x:Name="MapSurface" Background="#193D33" CornerRadius="14" Padding="16">
                     <Grid>
-                        <Grid.Background><DrawingBrush TileMode="Tile" Viewport="0,0,24,24" ViewportUnits="Absolute" Viewbox="0,0,24,24" ViewboxUnits="Absolute">
-                            <DrawingBrush.Drawing><GeometryDrawing Geometry="M 0,24 L 0,0 24,0"><GeometryDrawing.Pen><Pen Brush="#305247" Thickness="0.7"/></GeometryDrawing.Pen></GeometryDrawing></DrawingBrush.Drawing>
-                        </DrawingBrush></Grid.Background>
                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
                             <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
                                 <Canvas x:Name="Map" Width="560" Height="340"/>

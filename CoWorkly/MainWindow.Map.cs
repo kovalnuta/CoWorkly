@@ -45,9 +45,6 @@ public partial class MainWindow
         Map.Children.Clear();
         RoomDirectory.Children.Clear();
         MapSurface.Background = Ink("#F0EEE6");
-        var backdrop = (Grid)MapSurface.Child;
-        if (backdrop.Background.IsFrozen) backdrop.Background = backdrop.Background.Clone();
-        backdrop.Background.Opacity = Model.CurrentLevel == 3 ? 0 : 0.06;
         Map.Width = 560;
         Map.Height = 340;
         BackButton.Visibility = Model.CurrentLevel == 1 ? Visibility.Collapsed : Visibility.Visible;
@@ -69,15 +66,29 @@ public partial class MainWindow
             "Нажмите на этаж здания, чтобы открыть план комнат.";
         var floors = Model.Floors.OrderBy(f => f.Number).ToArray();
         if (floors.Length == 0) return;
-        var building = new BuildingElevation(floors);
-        Map.Width = building.Width;
-        Map.Height = building.Height;
-        building.Draw(Map, floor => Model.SelectFloorCommand.Execute(floor), floor =>
+        var building = ShowNavigation();
+        foreach (var floor in floors)
         {
-            if (Model.CurrentLevel != 1) return;
-            DetailTitle.Text = floor == null ? "Выберите этаж" : $"Этаж {floor.Number}";
-            DetailText.Text = floor?.Description ?? "Нажмите на этаж здания, чтобы открыть план комнат.";
-        });
+            var title = $"Этаж {floor.Number}. {floor.Description}";
+            void Open() => Model.SelectFloorCommand.Execute(floor);
+            if (building != null && building.Targets.TryGetValue(floor.Number, out var target))
+            {
+                AddTarget(target, title, Open, active =>
+                {
+                    if (Model.CurrentLevel != 1) return;
+                    DetailTitle.Text = active ? $"Этаж {floor.Number}" : "Выберите этаж";
+                    DetailText.Text = active ? floor.Description : "Нажмите на этаж здания, чтобы открыть план комнат.";
+                });
+            }
+            else
+            {
+                var link = new Button { Content = $"Этаж {floor.Number}", ToolTip = title,
+                    Style = (Style)FindResource("MapButton"), Margin = new Thickness(0,0,0,5) };
+                link.Click += (_, _) => Open();
+                RoomDirectory.Children.Add(link);
+                DetailText.Text = "Выберите этаж в списке или на доступной схеме.";
+            }
+        }
     }
     private void DrawFloor()
     {
@@ -85,12 +96,12 @@ public partial class MainWindow
         DetailTitle.Text = "Комнаты этажа";
         DetailText.Text = Model.Rooms.Count == 0 ? "На этаже пока нет комнат." :
             "Выберите комнату на плане или в списке.";
-        var plan = new FloorCutaway(Model.Rooms.ToArray(), Model.SelectedFloor!.Number);
-        Map.Width = plan.Width;
-        Map.Height = plan.Height;
-        plan.Draw(Map, room => Model.SelectRoomCommand.Execute(room));
+        var plan = ShowNavigation(Model.SelectedFloor!.Number);
         foreach (var room in Model.Rooms)
         {
+            if (plan != null && int.TryParse(room.Name.Split(':')[0], out var number)
+                && plan.Targets.TryGetValue(number, out var target))
+                AddTarget(target, room.Name, () => Model.SelectRoomCommand.Execute(room));
             var line = new StackPanel();
             line.Children.Add(Label(room.Name, 14, "#234538"));
             line.Children.Add(Label($"Вместимость: {room.Capacity}", 11, "#587263"));
@@ -107,12 +118,10 @@ public partial class MainWindow
         DetailTitle.Text = "Выберите место";
         DetailText.Text = Model.Seats.Count == 0 ? "В этой комнате пока нет мест." :
             "Выберите место на плане комнаты. Свободное место можно забронировать на два часа.";
-        var columns = Model.Seats.Select(s => s.Column).Distinct().Order().ToArray();
-        var rows = Model.Seats.Select(s => s.Row).Distinct().Order().ToArray();
-        DrawRoomInterior(rows, columns);
+        DrawRoomInterior();
     }
 
-    private void DrawSeat(SeatDisplay seat, double x, double y, double width)
+    private void DrawSeat(SeatDisplay seat, double x, double y, double width, double height)
     {
         var mine = seat.Status == SeatStatus.MyBooking;
         var busy = seat.Status == SeatStatus.Busy;
@@ -124,7 +133,7 @@ public partial class MainWindow
         chair.Children.Add(number);
         chair.Children.Add(new Border { Height=4, Margin=new Thickness(2,6,2,0), CornerRadius=new CornerRadius(2), Background=Ink(busy ? "#95A79C" : "#779885") });
         var description = seat.Status == SeatStatus.Free ? "Свободно" : seat.Tooltip;
-        var button = SeatTile(x, y, width, 38, chair,
+        var button = SeatTile(x, y, width, height, chair,
             bg, $"Место {seat.SeatNumber}. {description}", () => SelectOnMap(seat));
         button.Tag = seat;
         button.Padding = new Thickness(2);

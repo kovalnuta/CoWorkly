@@ -258,8 +258,8 @@ pwsh -NoProfile -File .\docs\lab03\Observe-Lab03.ps1
 | Проверка пароля и учётной записи | [AuthService.cs](CoWorkly/Services/AuthService.cs), [PasswordHasher.cs](CoWorkly/Services/PasswordHasher.cs) | `Login`, `Register`, `Hash`, `Verify` |
 | Восстановление входа и выход | [RememberedLogin.cs](CoWorkly/Services/RememberedLogin.cs), [Session.cs](CoWorkly/Session.cs), [MainWindow.xaml.cs](CoWorkly/MainWindow.xaml.cs) | `Restore`, `Forget`, `Logout_Click` |
 | Разметка и стиль карты | [MainWindow.xaml](CoWorkly/MainWindow.xaml), [MainWindow.Map.cs](CoWorkly/MainWindow.Map.cs), [Themes](CoWorkly/Themes) | `RenderMap`, `DrawSeat`, `SelectOnMap` |
-| Рисунок здания и план этажа | [BuildingElevation.cs](CoWorkly/BuildingElevation.cs), [FloorCutaway.cs](CoWorkly/FloorCutaway.cs) | `Draw`, преобразование координат `P`, расчёт планировки `Layout` |
-| Мебель и позиции мест в комнате | [MainWindow.Room.cs](CoWorkly/MainWindow.Room.cs), [BuildingDirectory.cs](CoWorkly/Data/BuildingDirectory.cs) | `DrawRoomInterior`, типы и вместимость комнат |
+| Здание и этажи | [SVG здания](CoWorkly/Assets/Building/00-building.svg), [этажи](CoWorkly/Assets/Floors), [NavigationPlan.cs](CoWorkly/NavigationPlan.cs), [MainWindow.Svg.cs](CoWorkly/MainWindow.Svg.cs) | Слои и зоны выбора, загрузка и кэширование |
+| Интерьеры и места | [SVG комнат](CoWorkly/Assets/Rooms), [RoomPlan.cs](CoWorkly/RoomPlan.cs), [MainWindow.Room.cs](CoWorkly/MainWindow.Room.cs) | Слои Inkscape и кнопки бронирования |
 | Загрузка мест и запись брони | [MainViewModel.cs](CoWorkly/ViewModels/MainViewModel.cs) | `LoadSeats`, `Refresh`, `ChangeBooking` |
 | Экспорт состояния | [MainWindow.xaml.cs](CoWorkly/MainWindow.xaml.cs), [RoomSnapshotExporter.cs](CoWorkly/Services/RoomSnapshotExporter.cs) | `ExportRoom_Click`, `Write`, `WriteWithBuffer` |
 | Запуск и диагностика PostgreSQL | [DatabaseBootstrap.cs](CoWorkly/Data/DatabaseBootstrap.cs), [docker-compose.yml](docker-compose.yml) | `Check`, `StartContainer`, `ResetDatabase` |
@@ -346,3 +346,31 @@ pwsh -NoProfile -File .\docs\lab03\Observe-Lab03.ps1
 **А. А. Коваленко** и **К. И. Поручиков** указаны как разработчики в разделе **«О проекте»**. [Экран проекта](CoWorkly/LoginWindow.xaml) · [История коммитов](https://github.com/kovalnuta/CoWorkly/commits/master/)
 
 В проверенной версии репозитория отдельного файла `LICENSE` нет. Условия дальнейшего использования и распространения согласуйте с авторами.
+
+
+## Как изменить комнату в Inkscape
+
+1. Откройте отдельный файл из [CoWorkly/Assets/Rooms](CoWorkly/Assets/Rooms), например [202.svg](CoWorkly/Assets/Rooms/202.svg). Имя файла соответствует номеру перед двоеточием в названии комнаты. Устанавливать Inkscape для запуска CoWorkly не требуется.
+2. Нажмите **Ctrl+Shift+L**. На слое «Интерьер» можно менять стены, мебель и декор. Сохраните фон на всю страницу и исходный размер страницы. Используйте встроенную графику без внешних ссылок.
+3. Чтобы передвинуть место, перемещайте целиком его группу, например P1, внутри слоя «Места · свободны». Оставьте имена слоёв и первый прямоугольник группы. Он задаёт границы кнопки. Не поворачивайте и не наклоняйте места, следите, чтобы они не перекрывались. Цвет, номер и статус в приложении задаёт WPF. Количество мест определяет база данных.
+4. Сохраните как **Inkscape SVG**, пересоберите проект и перезапустите приложение. При передаче сборки сохраните папку Assets рядом с исполняемым файлом. Программа повторно использует последний план при обновлении брони.
+5. Откройте второй этаж и комнату 202. Проверьте кнопки P1–P4, создание и отмену брони. Если вместо плана видны ряды кнопок, проверьте наличие файла, названия слоёв и совпадение номеров с базой. Для проверки стандартного набора выполните `dotnet test CoWorkly.Tests --filter RoomPlanTests`.
+
+## Как изменить здание и планы этажей
+
+Приложение загружает 43 отдельных SVG из папки `CoWorkly/Assets`. Общий многостраничный документ Inkscape и внешняя папка экспорта при запуске не нужны. Здание и открытые ранее этажи остаются в памяти окна. Для комнаты хранится только последний план. После правок пересоберите проект и перезапустите приложение.
+
+| Файл | Что можно менять | Что сохранить для выбора мышью |
+|---|---|---|
+| [Здание](CoWorkly/Assets/Building/00-building.svg) | Цвет стен, окна, растения, вывески | Слои «Здание» и «Подписи». Для каждого этажа сохраните два соседних многоугольника фасада с общим ребром. Начало линии подписи должно совпадать с серединой правого ребра. За линией идут прямоугольник и текст «Этаж 1» и т. д. |
+| [Второй этаж](CoWorkly/Assets/Floors/02-floor.svg) и остальные этажи | Отделка и мебель каждого помещения | Слой «План этажа» с группами вида «202: …». Первый многоугольник каждой группы задаёт область выбора. В слое «Номера комнат» сохраняйте пары прямоугольник и номер. |
+
+Сохраняйте SVG с исходным viewBox и фоном на всю страницу. Оставляйте интерактивные многоугольники элементами polygon, текстовые подписи текстом. Не преобразуйте их в контуры. При перемещении помещения на этаже отдельно перенесите его номер. Вид этажа и подробный интерьер редактируются в разных файлах. Чтобы изменить оба вида, сохраните правки в каждом из них.
+
+Проверка на Windows из корня проекта:
+
+```powershell
+dotnet test CoWorkly.Tests -c Release --filter "NavigationPlanTests|RoomPlanTests"
+```
+
+Проверьте наведение на фасад, переход по подписи этажа с клавиатуры, выбор комнаты по номеру и через список, затем выбор места. При ошибке схемы используйте список справа или резервную сетку мест. Причину ошибки чтения можно найти в окне вывода Visual Studio.
