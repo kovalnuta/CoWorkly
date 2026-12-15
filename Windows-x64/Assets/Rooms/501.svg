@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="456" height="470" viewBox="0 0 456 470" xmlns="http://www.w3.org/2000/svg">
+  <title>501: Лекторий</title>
+  <defs>
+    <pattern id="floor-grain" patternUnits="userSpaceOnUse" width="80" height="30">
+      <path d="M0,0 H80 M28,0 V15 M0,15 H80 M66,15 V30" fill="none" stroke="#917A60" stroke-width="1" stroke-opacity="0.15686" />
+    </pattern>
+  </defs>
+  <g inkscape:label="Фон" inkscape:groupmode="layer">
+    <rect x="0" y="0" width="456" height="470" rx="0" fill="#F0EEE6" />
+  </g>
+  <g>
+    <g inkscape:label="Интерьер" inkscape:groupmode="layer">
+      <rect x="12" y="14" width="432" height="436" rx="5" fill="#53635B" />
+      <rect x="19" y="21" width="418" height="422" rx="2" fill="#D7C6A7" />
+      <rect x="19" y="21" width="418" height="422" rx="2" fill="url(#floor-grain)" />
+      <rect x="168" y="14" width="120" height="7" rx="1" fill="#DFF1EF" />
+      <rect x="226" y="14" width="3" height="7" rx="0" fill="#849D98" />
+      <rect x="208" y="442" width="40" height="10" rx="0" fill="#EEE8DB" />
+      <rect x="208" y="408" width="4" height="38" rx="1" fill="#A38261" />
+      <text x="214" y="463" font-size="11" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="start" fill="#47584D">Вход</text>
+      <path d="M0,0 A36,36 0 0 1 36,36" fill="none" stroke="#907D65" transform="translate(210 409)" />
+      <rect x="154" y="30" width="148" height="10" rx="3" fill="#47645A" />
+      <rect x="405" y="41" width="24" height="24" rx="12" fill="#B78E70" />
+      <rect x="402" y="40" width="19" height="15" rx="7.5" fill="#678A71" />
+      <rect x="413" y="36" width="15" height="20" rx="7.5" fill="#91A980" />
+      <rect x="411" y="49" width="18" height="12" rx="6" fill="#557760" />
+      <rect x="64" y="68" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="66" y="69" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="150" y="68" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="152" y="69" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="236" y="68" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="238" y="69" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="322" y="68" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="324" y="69" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="64" y="143" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="66" y="144" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="150" y="143" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="152" y="144" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="236" y="143" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="238" y="144" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="322" y="143" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="324" y="144" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="64" y="218" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="66" y="219" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="150" y="218" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="152" y="219" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="236" y="218" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="238" y="219" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="322" y="218" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="324" y="219" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="64" y="293" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="66" y="294" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="150" y="293" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="152" y="294" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="236" y="293" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="238" y="294" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="322" y="293" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="324" y="294" width="66" height="20" rx="3" fill="#E9D1AB" />
+    </g>
+    <g inkscape:label="Места · свободны" inkscape:groupmode="layer">
+      <g inkscape:label="L1" inkscape:groupmode="layer">
+        <rect x="75" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="99" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L1</text>
+        <rect x="81" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L2" inkscape:groupmode="layer">
+        <rect x="161" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="185" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L2</text>
+        <rect x="167" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L3" inkscape:groupmode="layer">
+        <rect x="247" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="271" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L3</text>
+        <rect x="253" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L4" inkscape:groupmode="layer">
+        <rect x="333" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="357" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L4</text>
+        <rect x="339" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L5" inkscape:groupmode="layer">
+        <rect x="75" y="164" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="99" y="184" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L5</text>
+        <rect x="81" y="192" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L6" inkscape:groupmode="layer">
+        <rect x="161" y="164" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="185" y="184" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L6</text>
+        <rect x="167" y="192" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L7" inkscape:groupmode="layer">
+        <rect x="247" y="164" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="271" y="184" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L7</text>
+        <rect x="253" y="192" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L8" inkscape:groupmode="layer">
+        <rect x="333" y="164" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="357" y="184" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L8</text>
+        <rect x="339" y="192" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L9" inkscape:groupmode="layer">
+        <rect x="75" y="239" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="99" y="259" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L9</text>
+        <rect x="81" y="267" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L10" inkscape:groupmode="layer">
+        <rect x="161" y="239" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="185" y="259" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L10</text>
+        <rect x="167" y="267" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L11" inkscape:groupmode="layer">
+        <rect x="247" y="239" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="271" y="259" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L11</text>
+        <rect x="253" y="267" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L12" inkscape:groupmode="layer">
+        <rect x="333" y="239" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="357" y="259" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L12</text>
+        <rect x="339" y="267" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L13" inkscape:groupmode="layer">
+        <rect x="75" y="314" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="99" y="334" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L13</text>
+        <rect x="81" y="342" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L14" inkscape:groupmode="layer">
+        <rect x="161" y="314" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="185" y="334" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L14</text>
+        <rect x="167" y="342" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L15" inkscape:groupmode="layer">
+        <rect x="247" y="314" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="271" y="334" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L15</text>
+        <rect x="253" y="342" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="L16" inkscape:groupmode="layer">
+        <rect x="333" y="314" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="357" y="334" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">L16</text>
+        <rect x="339" y="342" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+    </g>
+  </g>
+</svg>
