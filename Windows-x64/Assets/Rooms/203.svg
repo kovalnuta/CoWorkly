@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="410" height="245" viewBox="0 0 410 245" xmlns="http://www.w3.org/2000/svg">
+  <title>203: Тихий кабинет</title>
+  <defs>
+    <pattern id="floor-grain" patternUnits="userSpaceOnUse" width="80" height="30">
+      <path d="M0,0 H80 M28,0 V15 M0,15 H80 M66,15 V30" fill="none" stroke="#917A60" stroke-width="1" stroke-opacity="0.15686" />
+    </pattern>
+  </defs>
+  <g inkscape:label="Фон" inkscape:groupmode="layer">
+    <rect x="0" y="0" width="410" height="245" rx="0" fill="#F0EEE6" />
+  </g>
+  <g>
+    <g inkscape:label="Интерьер" inkscape:groupmode="layer">
+      <rect x="12" y="14" width="386" height="211" rx="5" fill="#53635B" />
+      <rect x="19" y="21" width="372" height="197" rx="2" fill="#D7C6A7" />
+      <rect x="19" y="21" width="372" height="197" rx="2" fill="url(#floor-grain)" />
+      <rect x="145" y="14" width="120" height="7" rx="1" fill="#DFF1EF" />
+      <rect x="203" y="14" width="3" height="7" rx="0" fill="#849D98" />
+      <rect x="185" y="217" width="40" height="10" rx="0" fill="#EEE8DB" />
+      <rect x="185" y="183" width="4" height="38" rx="1" fill="#A38261" />
+      <text x="191" y="238" font-size="11" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="start" fill="#47584D">Вход</text>
+      <path d="M0,0 A36,36 0 0 1 36,36" fill="none" stroke="#907D65" transform="translate(187 184)" />
+      <rect x="359" y="41" width="24" height="24" rx="12" fill="#B78E70" />
+      <rect x="356" y="40" width="19" height="15" rx="7.5" fill="#678A71" />
+      <rect x="367" y="36" width="15" height="20" rx="7.5" fill="#91A980" />
+      <rect x="365" y="49" width="18" height="12" rx="6" fill="#557760" />
+      <rect x="84" y="68" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="86" y="69" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="106" y="71" width="26" height="10" rx="2" fill="#5B7068" />
+      <rect x="170" y="68" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="172" y="69" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="192" y="71" width="26" height="10" rx="2" fill="#5B7068" />
+      <rect x="256" y="68" width="70" height="25" rx="4" fill="#B28F6B" />
+      <rect x="258" y="69" width="66" height="20" rx="3" fill="#E9D1AB" />
+      <rect x="278" y="71" width="26" height="10" rx="2" fill="#5B7068" />
+    </g>
+    <g inkscape:label="Места · свободны" inkscape:groupmode="layer">
+      <g inkscape:label="F1" inkscape:groupmode="layer">
+        <rect x="95" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="119" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">F1</text>
+        <rect x="101" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="F2" inkscape:groupmode="layer">
+        <rect x="181" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="205" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">F2</text>
+        <rect x="187" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+      <g inkscape:label="F3" inkscape:groupmode="layer">
+        <rect x="267" y="89" width="48" height="38" rx="7" fill="#D1E6D5" />
+        <text x="291" y="109" font-size="13" font-family="Segoe UI, Noto Sans, sans-serif" font-weight="600" text-anchor="middle" fill="#1B3C31">F3</text>
+        <rect x="273" y="117" width="36" height="4" rx="2" fill="#779885" />
+      </g>
+    </g>
+  </g>
+</svg>
