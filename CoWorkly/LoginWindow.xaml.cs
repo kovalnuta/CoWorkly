@@ -1,16 +1,15 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Effects; 
+
 using Microsoft.Extensions.DependencyInjection;
 using CoWorkly.Services;
 
 namespace CoWorkly
 {
-    public partial class LoginWindow : Window
+    public partial class LoginWindow : ChromeWindow
     {
         private bool _isLoginTab = true;
 
@@ -21,50 +20,6 @@ namespace CoWorkly
 
             SizeChanged += (_, _) => UpdateIndicator(false);
         }
-
-
-        private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            
-            if (e.ClickCount == 2) { ToggleMaximize(); return; }
-            if (e.LeftButton == MouseButtonState.Pressed) DragMove();
-        }
-
-        private void Minimize_Click(object sender, RoutedEventArgs e)
-            => WindowState = WindowState.Minimized;
-
-        private void Maximize_Click(object sender, RoutedEventArgs e) => ToggleMaximize();
-
-        private void Close_Click(object sender, RoutedEventArgs e) => Close();
-
-        private void ToggleMaximize()
-            => WindowState = WindowState == WindowState.Maximized
-                ? WindowState.Normal
-                : WindowState.Maximized;
-
-        protected override void OnStateChanged(EventArgs e)
-        {
-            base.OnStateChanged(e);
-            if (WindowState == WindowState.Maximized)
-            {
-                Root.CornerRadius = new CornerRadius(0);
-                Root.Clip = null;
-                Root.Effect = null;
-            }
-            else
-            {
-                Root.CornerRadius = new CornerRadius(12);
-                Root.Clip = new RectangleGeometry(new Rect(0, 0, 10000, 10000), 12, 12);
-                Root.Effect = new DropShadowEffect
-                {
-                    Color = (Color)FindResource("ShadowColor"),
-                    BlurRadius = 42,
-                    ShadowDepth = 0,
-                    Opacity = 0.18
-                };
-            }
-        }
-
 
         private void OpenAccount_Click(object sender, RoutedEventArgs e)
         {
@@ -132,7 +87,6 @@ namespace CoWorkly
             IndicatorTranslate.BeginAnimation(TranslateTransform.XProperty, anim);
         }
 
-
         private static void SwitchContent(FrameworkElement show, FrameworkElement hide, bool animate)
         {
             hide.IsEnabled = false;
@@ -153,7 +107,6 @@ namespace CoWorkly
             slide.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(10, 0, duration)
                 { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
         }
-
 
         private void Login_Click(object sender, RoutedEventArgs e)
         {
@@ -176,7 +129,6 @@ namespace CoWorkly
             CompleteSignIn(result.User!);
             OpenMainWindow();
         }
-
 
         private void Register_Click(object sender, RoutedEventArgs e)
         {

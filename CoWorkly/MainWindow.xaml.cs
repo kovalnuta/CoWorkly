@@ -1,22 +1,26 @@
-using CoWorkly.Models;
 using CoWorkly.ViewModels;
 using System;
 using System.Windows;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Effects;
+
 
 namespace CoWorkly
 {
-    public partial class MainWindow : Window
+    public partial class MainWindow : ChromeWindow
     {
         public MainWindow()
         {
             InitializeComponent();
+            AdminBookingsButton.Visibility = Session.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
             var model = new MainViewModel();
             DataContext = model;
             model.MapChanged += RenderMap;
             RenderMap();
+        }
+
+        private void AdminBookings_Click(object sender, RoutedEventArgs e)
+        {
+            if (Session.IsAdmin)
+                new ActiveBookingsWindow { Owner = this }.ShowDialog();
         }
 
         private async void ExportRoom_Click(object sender, RoutedEventArgs e)
@@ -58,7 +62,6 @@ namespace CoWorkly
             }
         }
 
-
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
             try { CoWorkly.Services.RememberedLogin.Local.Forget(); }
@@ -75,46 +78,5 @@ namespace CoWorkly
             Close();
         }
 
-
-        private void TitleBar_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.ClickCount == 2) { ToggleMaximize(); return; }
-            if (e.LeftButton == MouseButtonState.Pressed) DragMove();
-        }
-
-        private void Minimize_Click(object sender, RoutedEventArgs e)
-            => WindowState = WindowState.Minimized;
-
-        private void Maximize_Click(object sender, RoutedEventArgs e) => ToggleMaximize();
-
-        private void Close_Click(object sender, RoutedEventArgs e) => Close();
-
-        private void ToggleMaximize()
-            => WindowState = WindowState == WindowState.Maximized
-                ? WindowState.Normal
-                : WindowState.Maximized;
-
-        protected override void OnStateChanged(EventArgs e)
-        {
-            base.OnStateChanged(e);
-            if (WindowState == WindowState.Maximized)
-            {
-                Root.CornerRadius = new CornerRadius(0);
-                Root.Clip = null;
-                Root.Effect = null;
-            }
-            else
-            {
-                Root.CornerRadius = new CornerRadius(12);
-                Root.Clip = new RectangleGeometry(new Rect(0, 0, 10000, 10000), 12, 12);
-                Root.Effect = new DropShadowEffect
-                {
-                    Color = (Color)FindResource("ShadowColor"),
-                    BlurRadius = 42,
-                    ShadowDepth = 0,
-                    Opacity = 0.18
-                };
-            }
-        }
     }
 }
