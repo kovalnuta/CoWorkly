@@ -10,10 +10,17 @@ namespace CoWorkly
         public MainWindow()
         {
             InitializeComponent();
+            AdminBookingsButton.Visibility = Session.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
             var model = new MainViewModel();
             DataContext = model;
             model.MapChanged += RenderMap;
             RenderMap();
+        }
+
+        private void AdminBookings_Click(object sender, RoutedEventArgs e)
+        {
+            if (Session.IsAdmin)
+                new ActiveBookingsWindow { Owner = this }.ShowDialog();
         }
 
         private async void ExportRoom_Click(object sender, RoutedEventArgs e)

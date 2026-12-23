@@ -225,6 +225,8 @@
                                 Text="{Binding CurrentUserName}" />
                         </StackPanel>
                     </Border>
+                    <Button x:Name="AdminBookingsButton" Visibility="Collapsed" Content="Активные брони"
+                            Click="AdminBookings_Click" Style="{StaticResource GhostButton}" Margin="0,1,8,0"/>
                     <Button
                         Margin="0,1,10,0"
                         VerticalAlignment="Top"
