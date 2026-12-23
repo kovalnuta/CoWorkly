@@ -209,7 +209,7 @@ namespace CoWorkly
                 }
                 foreach (var entry in group)
                 {
-                    var existing = rooms.FirstOrDefault(r => r.FloorId == floor.Id && r.Name.StartsWith($"{entry.Number}:"));
+                    var existing = rooms.FirstOrDefault(r => r.FloorId == floor.Id && r.Name.StartsWith($"{entry.Number}:", StringComparison.Ordinal));
                     if (existing != null)
                     {
                         if (entry.PreviousName != null && existing.Name == $"{entry.Number}: {entry.PreviousName}")

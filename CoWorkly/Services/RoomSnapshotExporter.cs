@@ -67,12 +67,12 @@ public static class RoomSnapshotExporter
     private static string Escape(string value)
     {
         var trimmed = value.TrimStart();
-        if (value.StartsWith('\t') || value.StartsWith('\r') || value.StartsWith('\n') ||
+        if (value.Length > 0 && value[0] is '\t' or '\r' or '\n' ||
             (trimmed.Length > 0 && trimmed[0] is '=' or '+' or '-' or '@'))
         {
             value = "'" + value;
         }
 
-        return "\"" + value.Replace("\"", "\"\"") + "\"";
+        return "\"" + value.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"";
     }
 }

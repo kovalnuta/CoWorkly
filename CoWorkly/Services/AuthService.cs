@@ -168,7 +168,7 @@ namespace CoWorkly.Services
             if (email.Any(char.IsWhiteSpace))
                 return "Email не должен содержать пробелов.";
 
-            int at = email.IndexOf('@');
+            int at = email.IndexOf('@', StringComparison.Ordinal);
 
             if (at < 0)
                 return "Некорректный email: отсутствует символ @.";
@@ -181,7 +181,7 @@ namespace CoWorkly.Services
 
             string domain = email.Substring(at + 1);
 
-            if (!domain.Contains('.'))
+            if (!domain.Contains('.', StringComparison.Ordinal))
                 return "Некорректный email: проверьте домен.";
 
             if (!AllowedDomains.Contains(domain))
