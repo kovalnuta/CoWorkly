@@ -327,11 +327,14 @@
                                 x:Name="RegPasswordBox"
                                 Margin="0,16,0,0"
                                 Padding="12,10"
-                                hc:InfoElement.Placeholder="Минимум 8 символов"
+                                hc:InfoElement.Placeholder="Введите пароль"
                                 hc:InfoElement.Title="Пароль"
                                 hc:InfoElement.TitlePlacement="Top"
                                 FontSize="14"
                                 ShowEyeButton="True" />
+                            <TextBlock Margin="0,5,0,0" FontSize="12" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       Text="Минимум 8 символов, строчная и заглавная буквы, цифра и спецсимвол (например, ! или @)."/>
                             <TextBlock x:Name="RegPasswordError" Style="{StaticResource FieldError}" />
 
                             <hc:PasswordBox
