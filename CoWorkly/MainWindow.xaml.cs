@@ -15,6 +15,15 @@ namespace CoWorkly
             DataContext = model;
             model.MapChanged += RenderMap;
             RenderMap();
+            var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+            timer.Tick += async (_, _) => await model.PollAsync();
+            Closed += (_, _) =>
+            {
+                timer.Stop();
+                model.MapChanged -= RenderMap;
+                model.Close();
+            };
+            timer.Start();
         }
 
         private void AdminBookings_Click(object sender, RoutedEventArgs e)
@@ -42,6 +51,7 @@ namespace CoWorkly
             if (dialog.ShowDialog(this) != true)
                 return;
 
+            if (!viewModel.CanBook) return;
             var snapshot = viewModel.Seats.Select(seat => new CoWorkly.Services.RoomSeatSnapshot(
                 seat.SeatId, seat.SeatNumber, seat.Status switch
                 {

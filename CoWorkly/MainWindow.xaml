@@ -230,7 +230,7 @@
                     <Button
                         Margin="0,1,10,0"
                         VerticalAlignment="Top"
-                        Click="Logout_Click"
+                        Click="Logout_Click" IsEnabled="{Binding CanNavigate}"
                         Content="Выйти"
                         Style="{StaticResource GhostButton}"
                         ToolTip="Выйти из аккаунта" />
@@ -254,7 +254,7 @@
             </Grid>
 
             <DockPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="30,18,30,15">
-                <Button x:Name="BackButton" DockPanel.Dock="Left" Content="← Назад" Margin="0,0,18,0" VerticalAlignment="Center" Style="{StaticResource GhostButton}" Command="{Binding GoBackCommand}"/>
+                <Button x:Name="BackButton" IsEnabled="{Binding CanNavigate}" DockPanel.Dock="Left" Content="← Назад" Margin="0,0,18,0" VerticalAlignment="Center" Style="{StaticResource GhostButton}" Command="{Binding GoBackCommand}"/>
                 <StackPanel>
                     <TextBlock Text="{Binding Breadcrumb}" Foreground="#536B63" FontSize="13"/>
                     <TextBlock x:Name="PageTitle" FontSize="28" FontWeight="SemiBold" Foreground="#18392E"/>
@@ -276,8 +276,40 @@
                         <TextBlock x:Name="DetailTitle" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#193D33"/>
                         <TextBlock x:Name="DetailText" Margin="0,8,0,16" FontSize="14" TextWrapping="Wrap" Foreground="#50665F"/>
                         <StackPanel x:Name="RoomDirectory"/>
-                        <Button x:Name="BookButton" Style="{StaticResource PrimaryButton}" Click="Booking_Click"/>
+                        <Button x:Name="RetryDirectory" Content="Обновить список" Command="{Binding RefreshCommand}" Style="{StaticResource GhostButton}"/>
+                        <StackPanel x:Name="SchedulePanel" Margin="0,0,0,10">
+                            <TextBlock Text="Период бронирования" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding PeriodText}" TextWrapping="Wrap" Foreground="#214C3D" Margin="0,4"/>
+                            <Expander x:Name="ScheduleEditor" Header="Изменить время" IsEnabled="{Binding CanNavigate}">
+                                <StackPanel Margin="0,6">
+                                    <TextBlock Text="Дата и местное время · 2 ч"/>
+                                    <DatePicker x:Name="PlanDate" Language="ru-RU" Margin="0,5" AutomationProperties.Name="Дата начала" DateValidationError="InvalidDate"/>
+                                    <DockPanel>
+                                        <TextBlock Text="Начало (ЧЧ:ММ)" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="PlanTime" MaxLength="5" Text="10:00" Margin="6,0,0,0" AutomationProperties.Name="Время начала"/>
+                                    </DockPanel>
+                                    <TextBlock x:Name="PlanError" Foreground="#982B22" TextWrapping="Wrap"/>
+                                    <Button Content="Применить" Style="{StaticResource GhostButton}" Click="ApplyPlan_Click" Margin="0,5"/>
+                                    <Button Content="Сейчас" Style="{StaticResource GhostButton}" Click="Now_Click"/>
+                                </StackPanel>
+                            </Expander>
+                            <TextBlock Text="{Binding SyncText}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="BookButton" IsEnabled="{Binding CanBook}" Style="{StaticResource PrimaryButton}" Click="Booking_Click"/>
                         <StackPanel x:Name="SeatTools" Margin="0,16,0,0">
+                            <ItemsControl ItemsSource="{Binding MyBookings}" IsEnabled="{Binding CanBook}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#EEF4F0" CornerRadius="8" Padding="10" Margin="0,0,0,8">
+                                            <StackPanel>
+                                                <TextBlock Text="Моя бронь" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Caption}" TextWrapping="Wrap" Margin="0,4"/>
+                                                <Button Content="Отменить бронь" Click="CancelPlan_Click" Style="{StaticResource GhostButton}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                             <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="10" Padding="14,12" Margin="0,0,0,8">
                                 <StackPanel>
                                     <TextBlock FontWeight="SemiBold" Text="Места на схеме" Margin="0,0,0,3"/>
@@ -287,7 +319,7 @@
                                 </StackPanel>
                             </Border>
                             <Button Content="Обновить места" Style="{StaticResource GhostButton}" Command="{Binding RefreshCommand}" Margin="0,4"/>
-                            <Button Content="Сохранить CSV" Style="{StaticResource GhostButton}" Click="ExportRoom_Click" Margin="0,4"/>
+                            <Button Content="Сохранить CSV" Style="{StaticResource GhostButton}" Click="ExportRoom_Click" IsEnabled="{Binding CanBook}" Margin="0,4"/>
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>

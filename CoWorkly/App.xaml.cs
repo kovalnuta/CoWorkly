@@ -24,7 +24,14 @@ namespace CoWorkly
                 return;
             }
 
-            var configuration = BuildConfiguration(AppContext.BaseDirectory);
+            IConfiguration configuration;
+            try { configuration = BuildConfiguration(AppContext.BaseDirectory); }
+            catch (Exception ex) when (ex is System.IO.IOException or FormatException or UnauthorizedAccessException or System.IO.InvalidDataException)
+            {
+                ShowError("Проверьте доступ и формат файлов appsettings.json и appsettings.Local.json.");
+                Shutdown(3);
+                return;
+            }
             var connectionString = configuration.GetConnectionString("DefaultConnection");
             if (string.IsNullOrWhiteSpace(connectionString))
             {
@@ -56,7 +63,7 @@ namespace CoWorkly
             }
             catch (Exception ex)
             {
-                ShowError("Не удалось подготовить базу данных (миграции или начальные данные):\n" + ex.Message);
+                ShowError("Не удалось подготовить базу данных (миграции или начальные данные):\n" + DatabaseErrors.Describe(ex, migration: true));
                 Shutdown(3);
                 return;
             }
@@ -118,7 +125,7 @@ namespace CoWorkly
                     "учётные записи Anna и Kirill создадутся заново.",
                     "CoWorkly — база данных",
                     MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning);
+                    MessageBoxImage.Warning, MessageBoxResult.No);
 
                 if (answer == MessageBoxResult.Yes)
                 {
@@ -152,8 +159,7 @@ namespace CoWorkly
                 DbStatus.Unreachable =>
                     "База данных не отвечает.\n\nЗапустите Docker Desktop и в папке проекта выполните:\ndocker compose up -d\n\n" + details,
                 DbStatus.Rejected =>
-                    "База данных отклонила пользователя или пароль.\n\nВ папке проекта выполните:\n" +
-                    "docker compose down -v\ndocker compose up -d\n\n" + details,
+                    "Проверьте имя базы, пользователя и пароль в настройках подключения.\n" + details,
                 _ => "Не удалось подключиться к базе данных:\n" + details
             });
             return false;

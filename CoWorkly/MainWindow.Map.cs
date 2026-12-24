@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 using CoWorkly.ViewModels;
+using CoWorkly.Data;
 
 namespace CoWorkly;
 
@@ -41,7 +42,16 @@ public partial class MainWindow
 
     private void RenderMap()
     {
+        var previous = selectedSeat;
         selectedSeat = null;
+        SchedulePanel.Visibility = Model.CurrentLevel == 3 ? Visibility.Visible : Visibility.Collapsed;
+        RetryDirectory.Visibility = Model.CurrentLevel < 3 ? Visibility.Visible : Visibility.Collapsed;
+        if (Model.CurrentLevel != 3)
+        {
+            ScheduleEditor.IsExpanded = false;
+            PlanDate.SelectedDate = DateTime.Today;
+            PlanError.Text = "";
+        }
         Map.Children.Clear();
         RoomDirectory.Children.Clear();
         MapSurface.Background = Ink("#F0EEE6");
@@ -54,7 +64,12 @@ public partial class MainWindow
         {
             case 1: DrawBuilding(); break;
             case 2: DrawFloor(); break;
-            case 3: DrawSeats(); break;
+            case 3:
+                DrawSeats();
+                if (previous != null && Model.Seats.FirstOrDefault(s => s.SeatId == previous.SeatId
+                    && s.Status == previous.Status && s.BookingId == previous.BookingId) is { } current)
+                    SelectOnMap(current);
+                break;
         }
     }
 
@@ -116,7 +131,7 @@ public partial class MainWindow
     {
         PageTitle.Text = Model.SelectedRoom?.Name ?? "Места";
         DetailTitle.Text = "Выберите место";
-        DetailText.Text = Model.Seats.Count == 0 ? "В этой комнате пока нет мест." :
+        DetailText.Text = Model.Seats.Count == 0 ? "Нет данных о местах." :
             "Выберите место на плане комнаты. Свободное место можно забронировать на два часа.";
         DrawRoomInterior();
     }
@@ -151,11 +166,47 @@ public partial class MainWindow
         BookButton.Visibility = seat.Status == SeatStatus.Busy ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    private void Booking_Click(object sender, RoutedEventArgs e)
+    private async void Booking_Click(object sender, RoutedEventArgs e)
     {
-        if (selectedSeat is not { } seat) return;
-        Model.ChangeBooking(seat);
-        var refreshed = Model.Seats.FirstOrDefault(s => s.SeatId == seat.SeatId);
-        if (refreshed != null) SelectOnMap(refreshed);
+        if (ScheduleEditor.IsExpanded)
+        {
+            PlanError.Text = "Примените время или закройте выбор периода.";
+            return;
+        }
+        if (selectedSeat is { } seat && seat.Status != SeatStatus.Busy)
+            await Model.ChangeBookingAsync(seat.SeatId, seat.BookingId);
+    }
+
+    private async void CancelPlan_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: Reservation booking })
+            await Model.ChangeBookingAsync(booking.SeatId, booking.Id);
+    }
+
+    private void InvalidDate(object sender, DatePickerDateValidationErrorEventArgs e)
+    {
+        e.ThrowException = false;
+        PlanDate.SelectedDate = null;
+        PlanError.Text = "Проверьте дату начала.";
+    }
+
+    private async void ApplyPlan_Click(object sender, RoutedEventArgs e)
+    {
+        var utc = BookingSchedule.ParseStart(PlanDate.SelectedDate, PlanTime.Text, TimeZoneInfo.Local);
+        if (utc == null || utc <= DateTime.UtcNow)
+        {
+            PlanError.Text = "Укажите будущую дату и однозначное местное время в формате ЧЧ:ММ.";
+            return;
+        }
+        PlanError.Text = "";
+        ScheduleEditor.IsExpanded = false;
+        await Model.SetStartAsync(utc);
+    }
+
+    private async void Now_Click(object sender, RoutedEventArgs e)
+    {
+        PlanError.Text = "";
+        ScheduleEditor.IsExpanded = false;
+        await Model.SetStartAsync(null);
     }
 }

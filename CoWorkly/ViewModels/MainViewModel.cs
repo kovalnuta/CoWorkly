@@ -31,189 +31,214 @@ namespace CoWorkly.ViewModels
 
         public event Action? MapChanged;
 
+        [ObservableProperty] private bool _canBook;
+        [ObservableProperty] private bool _canNavigate = true;
+        [ObservableProperty] private string _periodText = "";
+        [ObservableProperty] private string _syncText = "";
+        [ObservableProperty] private Reservation[] _myBookings = [];
+
+        private DateTime? planned;
+        private BookingSchedule? snapshot;
+        private CancellationTokenSource? reading;
+        private bool expired;
+        private bool closed;
+        private readonly int userId = Session.CurrentUser?.Id ?? 0;
+
         public MainViewModel()
         {
-            LoadCurrentUser();
-            LoadFloors();
+            if (Session.CurrentUser is { } user) CurrentUserName = $"{user.Username} ({user.Role})";
+            LoadDirectory(null);
         }
 
-        private void LoadCurrentUser()
+        private void LoadDirectory(Floor? floor)
         {
-            var user = Session.CurrentUser;
-
-            if (user == null)
+            if (!CanNavigate) return;
+            try
             {
-                CurrentUserName = "Гость";
+                using var scope = App.ServiceProvider.CreateScope();
+                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                if (floor == null)
+                    Floors = new(db.Floors.AsNoTracking().OrderBy(f => f.Number).ToList());
+                else
+                    Rooms = new(db.Rooms.AsNoTracking().Where(r => r.FloorId == floor.Id)
+                        .OrderBy(r => r.Name).ToList());
+            }
+            catch (Exception ex) when (DatabaseErrors.Handles(ex))
+            {
+                StatusMessage = DatabaseErrors.Describe(ex);
                 return;
             }
-
-            CurrentUserName = $"{user.Username} ({user.Role})";
-        }
-
-        private void LoadFloors()
-        {
-            using var scope = App.ServiceProvider.CreateScope();
-            var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            var floors = context.Floors.OrderBy(f => f.Number).ToList();
-            Floors.Clear();
-            foreach (var f in floors) Floors.Add(f);
-            CurrentLevel = 1;
-            Breadcrumb = "Коворкинг";
-            StatusMessage = $"Доступно этажей: {floors.Count}";
-            MapChanged?.Invoke();
-        }
-
-        [RelayCommand]
-        private void SelectFloor(Floor floor)
-        {
             SelectedFloor = floor;
-            using var scope = App.ServiceProvider.CreateScope();
-            var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            var rooms = context.Rooms
-                .Where(r => r.FloorId == floor.Id)
-                .OrderBy(r => r.Name)
-                .ToList();
-            Rooms.Clear();
-            foreach (var r in rooms) Rooms.Add(r);
-            CurrentLevel = 2;
-            Breadcrumb = $"Коворкинг   / Этаж {floor.Number}";
-            StatusMessage = $"Комнат на этаже: {rooms.Count}";
+            CurrentLevel = floor == null ? 1 : 2;
+            Breadcrumb = floor == null ? "Коворкинг" : $"Коворкинг   / Этаж {floor.Number}";
+            StatusMessage = floor == null ? $"Доступно этажей: {Floors.Count}" : $"Комнат на этаже: {Rooms.Count}";
             MapChanged?.Invoke();
         }
 
         [RelayCommand]
-        private void SelectRoom(Room room)
-        {
-            SelectedRoom = room;
+        private void SelectFloor(Floor floor) => LoadDirectory(floor);
 
+        [RelayCommand]
+        private async Task SelectRoomAsync(Room room)
+        {
+            if (CurrentLevel != 2) return;
+            SelectedRoom = room;
             CurrentLevel = 3;
             Breadcrumb = $"Коворкинг   / Этаж {SelectedFloor?.Number} / {room.Name}";
-            LoadSeats(room.Id);
-        }
-
-        private void LoadSeats(int roomId)
-        {
-            using var scope = App.ServiceProvider.CreateScope();
-            var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-            var seats = context.Seats
-                .Where(s => s.RoomId == roomId)
-                .OrderBy(s => s.Row).ThenBy(s => s.Column)
-                .ToList();
-
-            var nowUtc = DateTime.UtcNow;
-            var activeBookings = context.Bookings
-                .Where(b => b.Seat != null && b.Seat.RoomId == roomId &&
-                            b.StartTime <= nowUtc &&
-                            b.EndTime > nowUtc)
-                .Include(b => b.User)
-                .ToList();
-
-            Seats.Clear();
-            MaxRow = seats.Any() ? seats.Max(s => s.Row) : 1;
-            MaxColumn = seats.Any() ? seats.Max(s => s.Column) : 1;
-
-            var currentUserId = Session.CurrentUser?.Id ?? 0;
-
-            foreach (var seat in seats)
-            {
-                var booking = activeBookings.FirstOrDefault(b => b.SeatId == seat.Id);
-                var display = new SeatDisplay
-                {
-                    SeatId = seat.Id,
-                    SeatNumber = seat.Number,
-                    BookingId = booking?.Id,
-                    Row = seat.Row,
-                    Column = seat.Column
-                };
-
-                if (booking == null)
-                {
-                    display.Status = SeatStatus.Free;
-                    display.DisplayText = seat.Number;
-                }
-                else if (booking.UserId == currentUserId)
-                {
-                    display.Status = SeatStatus.MyBooking;
-                    display.DisplayText = "✓";
-                    display.Tooltip = $"Ваша бронь до {booking.EndTime.ToLocalTime():HH:mm}";
-                }
-                else
-                {
-                    display.Status = SeatStatus.Busy;
-                    display.DisplayText = "×";
-                    display.Tooltip = $"Занято: {booking.User?.Username} до {booking.EndTime.ToLocalTime():HH:mm}";
-                }
-
-                Seats.Add(display);
-            }
-
-            var freeCount = Seats.Count(s => s.Status == SeatStatus.Free);
-            StatusMessage = $"Свободно мест: {freeCount} из {Seats.Count}";
+            Seats = new();
+            MyBookings = [];
+            snapshot = null;
+            expired = false;
+            planned = null;
+            PeriodText = "Сейчас · 2 часа";
+            SyncText = StatusMessage = "Загружаем места…";
             MapChanged?.Invoke();
+            await ReadRoomAsync();
         }
 
         [RelayCommand]
         private void GoBack()
         {
+            if (!CanNavigate) return;
             if (CurrentLevel == 3)
             {
-                SelectFloor(SelectedFloor!);
+                reading?.Cancel();
+                SelectedRoom = null;
+                CanBook = false;
+                CurrentLevel = 2;
+                Breadcrumb = $"Коворкинг   / Этаж {SelectedFloor?.Number}";
+                StatusMessage = $"Комнат на этаже: {Rooms.Count}";
+                MapChanged?.Invoke();
             }
-            else if (CurrentLevel == 2)
-            {
-                LoadFloors();
-            }
+            else if (CurrentLevel == 2) LoadDirectory(null);
+        }
+
+        public void Close()
+        {
+            closed = true;
+            reading?.Cancel();
         }
 
         [RelayCommand]
-        private void Refresh()
+        private async Task RefreshAsync()
         {
-            if (CurrentLevel == 3 && SelectedRoom != null) LoadSeats(SelectedRoom.Id);
+            if (!CanNavigate) return;
+            if (CurrentLevel == 3) await ReadRoomAsync();
+            else LoadDirectory(SelectedFloor);
         }
 
-        public void ChangeBooking(SeatDisplay seat)
+        public Task PollAsync() => CanNavigate && !expired && reading == null && CurrentLevel == 3
+            ? ReadRoomAsync(background: true) : Task.CompletedTask;
+
+        public async Task SetStartAsync(DateTime? start)
         {
-            if (Session.CurrentUser is not { } user || SelectedRoom is null) return;
-            using var scope = App.ServiceProvider.CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            string message;
+            if (!CanNavigate || CurrentLevel != 3) return;
+            expired = false;
+            planned = start;
+            PeriodText = start is { } utc ? BookingSchedule.Format(utc, utc + BookingSchedule.Duration)
+                : "Сейчас · 2 часа";
+            await ReadRoomAsync();
+        }
+
+        private async Task ReadRoomAsync(bool background = false, string? result = null)
+        {
+            if (closed || SelectedRoom is not { } room) return;
+            reading?.Cancel();
+            using var request = new CancellationTokenSource();
+            reading = request;
+            var recovered = !CanBook;
+            if (!background)
+            {
+                CanBook = false;
+                SyncText = "Обновляем места…";
+            }
+            BookingSchedule? data;
             try
             {
-                using var transaction = db.Database.BeginTransaction();
-                // Блокировка места защищает от одновременного бронирования в разных окнах.
-                db.Seats.FromSqlInterpolated($"SELECT * FROM \"CoWorkly\".\"Seats\" WHERE \"Id\" = {seat.SeatId} FOR UPDATE")
-                    .AsNoTracking().ToList();
-                var now = DateTime.UtcNow;
-                var active = db.Bookings.FirstOrDefault(b => b.SeatId == seat.SeatId && b.StartTime <= now && b.EndTime > now);
-                if (seat.Status == SeatStatus.MyBooking && active?.UserId == user.Id && active.Id == seat.BookingId)
-                {
-                    db.Bookings.Remove(active);
-                    message = $"Бронирование отменено. Место {seat.SeatNumber} снова свободно.";
-                }
-                else if (seat.Status == SeatStatus.Free && active == null)
-                {
-                    var end = now.AddHours(2);
-                    db.Bookings.Add(new Booking { SeatId = seat.SeatId, UserId = user.Id, StartTime = now, EndTime = end });
-                    message = $"Бронирование подтверждено. {SelectedRoom.Name}, место {seat.SeatNumber} — до {end.ToLocalTime():HH:mm}.";
-                }
-                else
-                {
-                    message = "Статус места изменился. Проверьте обновлённую схему.";
-                }
-                db.SaveChanges();
-                transaction.Commit();
+                using var scope = App.ServiceProvider.CreateScope();
+                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                data = await BookingSchedule.ReadAsync(db, room.Id, userId, planned, request.Token);
             }
-            catch (Exception ex) when (ex is DbUpdateException or Npgsql.NpgsqlException)
+            catch (Exception ex) when (DatabaseErrors.Handles(ex))
             {
-                StatusMessage = "Не удалось подтвердить операцию. Обновите места и проверьте состояние брони.";
+                if (request.IsCancellationRequested) return;
+                CanBook = false;
+                SyncText = "Данные неактуальны. Повтор через 10 секунд.";
+                StatusMessage = (result == null ? "" : result + " ") + DatabaseErrors.Describe(ex);
                 return;
             }
-            try { Refresh(); }
-            catch (Npgsql.NpgsqlException) { message += " Обновите схему при восстановлении связи."; }
-            StatusMessage = message;
+            finally
+            {
+                if (reading == request) reading = null;
+            }
+            if (request.IsCancellationRequested) return;
+            if (data == null)
+            {
+                CanBook = false;
+                expired = true;
+                SyncText = "Начало уже прошло. Выберите другой период или нажмите «Сейчас».";
+                StatusMessage = result ?? SyncText;
+                return;
+            }
+
+            var changed = snapshot == null || !snapshot.Seats.SequenceEqual(data.Seats);
+            if (snapshot == null || !snapshot.Mine.SequenceEqual(data.Mine)) MyBookings = data.Mine;
+            snapshot = data;
+            if (changed)
+            {
+                Seats = new(data.Seats.Select(ToDisplay));
+                MaxRow = Seats.Select(s => s.Row).DefaultIfEmpty(1).Max();
+                MaxColumn = Seats.Select(s => s.Column).DefaultIfEmpty(1).Max();
+                MapChanged?.Invoke();
+            }
+            CanBook = CanNavigate;
+            SyncText = $"Обновлено в {DateTime.Now:HH:mm:ss} · каждые 10 с";
+            if (!background || changed || recovered)
+                StatusMessage = result ?? $"Свободно на 2 часа: {Seats.Count(s => s.Status == SeatStatus.Free)} из {Seats.Count}";
+        }
+
+        private SeatDisplay ToDisplay(SeatSlot slot)
+        {
+            var b = slot.Conflict;
+            var mine = b?.UserId == userId;
+            return new SeatDisplay
+            {
+                SeatId = slot.Id, SeatNumber = slot.Number, Row = slot.Row, Column = slot.Column,
+                BookingId = b?.Id,
+                Status = b == null ? SeatStatus.Free : mine ? SeatStatus.MyBooking : SeatStatus.Busy,
+                DisplayText = b == null ? slot.Number : mine ? "✓" : "×",
+                Tooltip = b == null ? "" : (mine ? "Ваша бронь" : $"Занято · {b.Username}") + $"\n{b.Period}"
+            };
+        }
+
+        public async Task ChangeBookingAsync(int seatId, int? bookingId)
+        {
+            if (!CanBook || !CanNavigate || SelectedRoom == null || Session.CurrentUser?.Id != userId) return;
+            if (bookingId is int id
+                ? snapshot?.Mine.Any(b => b.Id == id && b.SeatId == seatId) != true
+                : !Seats.Any(s => s.SeatId == seatId && s.Status == SeatStatus.Free)) return;
+
+            reading?.Cancel();
+            CanNavigate = CanBook = false;
+            SyncText = "Сохраняем изменения…";
+            string result;
+            try
+            {
+                using var scope = App.ServiceProvider.CreateScope();
+                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                result = bookingId is int key
+                    ? await BookingSchedule.CancelAsync(db, userId, seatId, key)
+                    : await BookingSchedule.ReserveAsync(db, userId, seatId, planned);
+            }
+            catch (Exception ex) when (DatabaseErrors.Handles(ex))
+            {
+                result = DatabaseErrors.Describe(ex, writing: true);
+            }
+            finally { CanNavigate = true; }
+            await ReadRoomAsync(result: result);
         }
     }
+
     public enum SeatStatus { Free, MyBooking, Busy }
 
     public partial class SeatDisplay : ObservableObject

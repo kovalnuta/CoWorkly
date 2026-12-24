@@ -6,6 +6,7 @@ using System.Windows.Media.Animation;
 
 using Microsoft.Extensions.DependencyInjection;
 using CoWorkly.Services;
+using CoWorkly.Data;
 
 namespace CoWorkly
 {
@@ -115,7 +116,16 @@ namespace CoWorkly
             using var scope = App.ServiceProvider.CreateScope();
             var auth = scope.ServiceProvider.GetRequiredService<AuthService>();
 
-            var result = auth.Login(LoginUsernameBox.Text, LoginPasswordBox.Password);
+            AuthResult result;
+            try
+            {
+                result = auth.Login(LoginUsernameBox.Text, LoginPasswordBox.Password);
+            }
+            catch (Exception ex) when (DatabaseErrors.Handles(ex))
+            {
+                LoginError.Text = DatabaseErrors.Describe(ex);
+                return;
+            }
 
             if (!result.Success)
             {
@@ -137,9 +147,18 @@ namespace CoWorkly
             using var scope = App.ServiceProvider.CreateScope();
             var auth = scope.ServiceProvider.GetRequiredService<AuthService>();
 
-            var result = auth.Register(
-                RegUsernameBox.Text, RegEmailBox.Text,
-                RegPasswordBox.Password, RegConfirmBox.Password);
+            AuthResult result;
+            try
+            {
+                result = auth.Register(
+                    RegUsernameBox.Text, RegEmailBox.Text,
+                    RegPasswordBox.Password, RegConfirmBox.Password);
+            }
+            catch (Exception ex) when (DatabaseErrors.Handles(ex))
+            {
+                RegError.Text = DatabaseErrors.Describe(ex, writing: true);
+                return;
+            }
 
             if (!result.Success)
             {
